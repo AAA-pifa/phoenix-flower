@@ -261,6 +261,7 @@ td .u-email{overflow-wrap:anywhere}
   <nav class="nav" aria-label="后台分区">
     <a class="nav-announce" href="#sec-announce">📣 发布公告</a>
     <a href="#sec-overview">数据总览</a>
+    <a href="#sec-featured">每周精选</a>
     <a href="#sec-reports">举报队列</a>
     <a href="#sec-feedback">反馈留言<span class="nav-count" id="feedbackNavCount" hidden></span></a>
     <a href="#sec-content">内容管理</a>
@@ -286,6 +287,29 @@ td .u-email{overflow-wrap:anywhere}
       </form>
       <div id="currentAnnounceBox"></div>
       <div class="history" id="announceHistoryBox"></div>
+    </div>
+  </section>
+
+  <!-- 每周精选管理 -->
+  <section id="sec-featured">
+    <div class="section-head"><h2>每周精选</h2><p>近7天点赞最高自动生成，可置顶/隐藏/关闭</p></div>
+    <div class="card">
+      <div id="featuredBox"><p class="loading">正在加载精选设置…</p></div>
+      <form id="featuredForm" novalidate style="margin-top:14px">
+        <div class="field">
+          <label for="featuredType">类型</label>
+          <select id="featuredType"><option value="note">便签</option><option value="photo">照片</option></select>
+        </div>
+        <div class="field">
+          <label for="featuredId">内容编号（在内容管理里复制）</label>
+          <input id="featuredId" type="text" placeholder="粘贴便签或照片的编号">
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-primary" type="submit" data-action="pin">📌 置顶精选</button>
+          <button class="btn btn-secondary" type="submit" data-action="hide">隐藏出精选</button>
+          <button class="btn btn-ghost" type="submit" data-action="clear">恢复自动</button>
+        </div>
+      </form>
     </div>
   </section>
 
@@ -646,8 +670,72 @@ td .u-email{overflow-wrap:anywhere}
   $('deniedLogoutBtn').addEventListener('click', logout);
   $('refreshAllBtn').addEventListener('click', function () { loadAll(true); toast('正在刷新全部数据…'); });
 
+
+  /* ============================================================
+     每周精选管理
+     ============================================================ */
+  function loadFeatured() {
+    var box = $('featuredBox');
+    if (!box) return;
+    api('/api/admin/featured').then(function (data) {
+      box.replaceChildren();
+      var row = el('div', null);
+      row.style.cssText = 'display:flex;gap:10px;align-items:center;flex-wrap:wrap';
+      var status = el('strong', null, data.enabled ? '精选已开启' : '精选已关闭');
+      var toggle = el('button', 'btn btn-secondary btn-sm', data.enabled ? '关闭精选' : '开启精选');
+      toggle.type = 'button';
+      toggle.addEventListener('click', function () {
+        api('/api/admin/featured', { method: 'POST', body: JSON.stringify({ enabled: !data.enabled }) })
+          .then(function () { toast(data.enabled ? '每周精选已关闭。' : '每周精选已开启。'); loadFeatured(); })
+          .catch(function (err) { if (!adminGuard(err)) toast('操作失败：' + err.message, true); });
+      });
+      row.append(status, toggle);
+      box.appendChild(row);
+      var overrides = data.overrides || [];
+      if (!overrides.length) {
+        box.appendChild(el('p', 'list-note', '当前没有置顶或隐藏，精选完全按近7天点赞自动生成。'));
+        return;
+      }
+      overrides.forEach(function (o) {
+        var item = el('div', null);
+        item.style.cssText = 'display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px';
+        item.appendChild(el('span', null,
+          (o.action === 'pin' ? '📌 置顶' : '🙈 隐藏') + ' · ' + (o.target_type === 'note' ? '便签' : '照片') + ' · ' + o.target_id));
+        var clear = el('button', 'btn btn-ghost btn-sm', '恢复自动');
+        clear.type = 'button';
+        clear.addEventListener('click', function () {
+          api('/api/admin/featured', { method: 'POST', body: JSON.stringify({ target_type: o.target_type, target_id: o.target_id, action: 'clear' }) })
+            .then(function () { toast('已恢复自动精选。'); loadFeatured(); })
+            .catch(function (err) { if (!adminGuard(err)) toast('操作失败：' + err.message, true); });
+        });
+        item.appendChild(clear);
+        box.appendChild(item);
+      });
+    }).catch(function (err) {
+      if (!adminGuard(err)) box.replaceChildren(errorBox('精选设置加载失败：' + err.message, loadFeatured));
+    });
+  }
+  var featuredForm = $('featuredForm');
+  if (featuredForm) {
+    featuredForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var action = (e.submitter && e.submitter.dataset.action) || 'pin';
+      var targetId = $('featuredId').value.trim();
+      if (!targetId) { toast('先粘贴内容编号。', true); return; }
+      api('/api/admin/featured', {
+        method: 'POST',
+        body: JSON.stringify({ target_type: $('featuredType').value, target_id: targetId, action: action })
+      }).then(function () {
+        toast(action === 'pin' ? '已置顶到每周精选。' : action === 'hide' ? '已从精选隐藏。' : '已恢复自动精选。');
+        $('featuredId').value = '';
+        loadFeatured();
+      }).catch(function (err) { if (!adminGuard(err)) toast('操作失败：' + err.message, true); });
+    });
+  }
+
   function loadAll(resetLists, statsAlreadyLoaded) {
     loadAnnouncements();
+    loadFeatured();
     if (!statsAlreadyLoaded) loadStats();
     loadReports();
     loadFeedback();
