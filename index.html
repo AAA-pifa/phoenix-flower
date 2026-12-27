@@ -303,6 +303,54 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
 .feedback-item .fb-meta{font-size:10px;color:var(--muted);margin-top:7px;display:flex;gap:8px;flex-wrap:wrap}
 .bookmark-number .bm-no{font-size:15px;font-weight:750;letter-spacing:.14em;color:#8a4f30}
 
+
+/* ===== v3 第三批 ===== */
+.icon-btn{position:relative}
+.notif-badge{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:#c0392b;color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;line-height:1}
+.notif-badge[hidden]{display:none}
+#welcomeSlogan{transition:opacity .6s ease}
+#welcomeSlogan.fading{opacity:0}
+.map-chooser{display:flex;gap:26px;justify-content:center;padding:18px 6px 8px}
+.chooser-btn{width:118px;height:118px;border-radius:50%;border:2px solid rgba(255,250,242,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:15px;font-weight:700;color:var(--ink);box-shadow:0 10px 26px rgba(62,43,29,.22)}
+.chooser-btn .chooser-emoji{font-size:52px;line-height:1}
+.chooser-btn.photo{background:#f3dfab}.chooser-btn.note{background:#f1c9c3}
+.chooser-btn:active{transform:scale(.96)}
+.cluster-bubble{position:absolute;z-index:6;min-width:44px;height:44px;padding:0 10px;margin:-22px 0 0 -22px;border-radius:99px;border:2px solid rgba(255,250,242,.95);background:var(--terra);color:#fff;font-size:15px;font-weight:750;box-shadow:0 6px 16px rgba(54,38,25,.3);display:grid;place-items:center}
+.search-row{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+.search-row input[type=search]{flex:1;min-width:140px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;font-size:14px}
+.search-row select{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff;font-size:14px}
+.search-row button{border:0;border-radius:12px;padding:0 16px;background:var(--terra);color:#fff;font-weight:650;font-size:13px;min-height:42px}
+.notif-item{display:flex;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px;margin-bottom:9px;align-items:flex-start}
+.notif-item.unread{background:#fdf3e3;border-color:#ecd9b8}
+.notif-dot{width:9px;height:9px;border-radius:50%;background:#c0392b;margin-top:6px;flex-shrink:0}
+.notif-dot.read{background:#ddd}
+.notif-body{flex:1;min-width:0}.notif-text{font-size:14px;line-height:1.55}
+.notif-excerpt{font-size:12px;color:var(--muted);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.notif-time{font-size:11px;color:var(--muted);white-space:nowrap}
+.me-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.me-avatar{width:52px;height:52px;border-radius:50% 50% 50% 10px;background:var(--terra);color:#fff8ee;display:grid;place-items:center;font-size:24px;flex-shrink:0}
+.me-counts{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.me-count{flex:1;min-width:70px;background:#f2e6d6;border-radius:14px;padding:10px;text-align:center}
+.me-count b{display:block;font-size:19px}.me-count span{font-size:11px;color:var(--muted)}
+.lb-item{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:16px;padding:10px;margin-bottom:10px}
+.lb-rank{font-family:"Songti SC",serif;font-size:22px;width:34px;text-align:center;color:var(--terra-dark);flex-shrink:0}
+.lb-thumb{width:64px;height:64px;border-radius:12px;object-fit:cover;flex-shrink:0}
+.lb-body{flex:1;min-width:0}.lb-caption{font-size:14px;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-meta{font-size:12px;color:var(--muted);margin-top:3px}
+.tutorial-card{text-align:center;padding:8px 4px}
+.tutorial-emoji{font-size:56px;line-height:1.2}
+.tutorial-title{font-family:"Songti SC",serif;font-size:21px;margin:10px 0 8px}
+.tutorial-body{font-size:14px;line-height:1.8;color:#68594c;min-height:76px}
+.tutorial-dots{display:flex;gap:7px;justify-content:center;margin:14px 0}
+.tutorial-dots span{width:8px;height:8px;border-radius:50%;background:#e0d2bd}
+.tutorial-dots span.on{background:var(--terra)}
+.bookmark-card.landscape{width:min(100%,460px)}
+.bookmark-card.landscape .bookmark-image{height:auto;aspect-ratio:4/3}
+.bookmark-card.portrait .bookmark-image{height:auto;aspect-ratio:3/4}
+.fav-btn.liked,.like-btn.liked{background:#f6d9d4!important;color:#9f4f35!important}
+.treehole-item{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px;margin-bottom:9px}
+.treehole-meta{font-size:12px;color:var(--muted);margin-top:6px;display:flex;justify-content:space-between;align-items:center}
+
 </style>
 </head>
 <body>
@@ -353,6 +401,7 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
         <button class="icon-btn" id="placeIndexBtn" aria-label="地点索引" title="地点索引">⌖</button>
         <button class="icon-btn" id="rulesBtn" aria-label="查看社区公约" title="社区公约">♡</button>
         <button class="icon-btn" id="backupBtn" aria-label="备份与恢复" title="备份与恢复">↗</button>
+        <button class="icon-btn" id="notifBtn" aria-label="通知" title="通知">🔔<span class="notif-badge" id="notifBadge" hidden></span></button>
         <button class="icon-btn menu-trigger" id="menuBtn" aria-label="打开菜单" title="更多">☰</button>
       </div>
     </div>
@@ -360,7 +409,7 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
 
   <section class="welcome" aria-label="项目介绍">
     <div class="eyebrow">A MAP OF MEMORIES</div>
-    <h2>有些故事，<br>留在路过的地方。</h2>
+    <h2 id="welcomeSlogan">有些故事，<br>留在路过的地方。</h2>
     <p>一棵树、一段走廊、某个黄昏。把那些不想忘记的瞬间，留在地图的某个角落。</p>
   </section>
 
@@ -377,6 +426,7 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
     <button id="zoomIn" aria-label="放大地图" title="放大">＋</button>
     <button id="zoomOut" aria-label="缩小地图" title="缩小">−</button>
     <button id="resetMap" class="reset" aria-label="重置地图视图" title="回到全图">全图</button>
+    <button id="layerBtn" class="reset" aria-label="切换地图图层" title="切换图层：卫星/线条/卡通">卫星</button>
   </div>
 
   <section class="bottom-panel">
@@ -439,6 +489,7 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
       </div>
       <div class="read-actions" style="margin-top:14px">
         <button class="primary-btn like-btn" id="touchBtn">💛 点赞 <span id="touchCount">0</span></button>
+        <button class="secondary-btn fav-btn" id="noteFavBtn">☆ 收藏</button>
         <button class="secondary-btn" id="deleteBtn" hidden>删除这张便签</button>
         <button class="secondary-btn" id="reportNoteBtn">举报</button>
       </div>
@@ -539,6 +590,7 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
       <p class="panel-copy" id="photoWallDescription">这里的照片会按时间慢慢积累。</p>
       <div class="index-field"><label for="wallYear">年份筛选</label><select id="wallYear"><option value="all">所有年份</option></select></div>
       <div class="index-field"><label for="wallDate">具体日期（选填）</label><input id="wallDate" type="date" min="2018-01-01"></div>
+      <div class="search-row"><input type="search" id="photoWallSearchInput" placeholder="搜照片说明或昵称…"><select id="photoWallCohortSelect" aria-label="按届别筛选"></select><button id="photoWallSearchBtn" type="button">搜索</button></div>
       <div class="index-note" id="photoWallEmpty">正在加载这个地点的照片…</div>
       <div class="photo-grid" id="wallGrid"></div>
       <div class="modal-actions"><button class="secondary-btn" id="wallMapBtn">在地图中查看</button><button class="secondary-btn" id="wallUploadBtn">在这里贴照片</button><button class="primary-btn" id="wallFilterBtn">应用筛选</button></div>
@@ -564,7 +616,7 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
         <div class="bookmark-number" id="bookmarkNumber">入站序号 · 登录后生成</div>
         <div class="bookmark-footer"><span class="footer-message" id="bookmarkFooterMessage">愿你走过很远的路，仍记得来时的方向。</span><span>南宁四中<br>五象凤凰校区<br>EST. 2018</span></div>
       </div></div>
-      <div class="bookmark-controls"><button class="secondary-btn" id="shuffleBookmark">换一张书签</button><button class="primary-btn" id="saveBookmark">保存书签</button></div>
+      <div class="bookmark-controls"><button class="secondary-btn" id="shuffleBookmark">换一张书签</button><button class="primary-btn" id="saveBookmark">保存书签</button><button class="secondary-btn" id="sharePosterBtn">分享海报</button></div>
       <div class="footer-note" id="bookmarkSaveNote">可保存为 PNG 图片留念或分享。</div>
     </div>
   </div>
@@ -572,6 +624,7 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
     <div class="modal">
       <div class="modal-head"><div><div class="modal-kicker">NOTES FROM EVERYONE</div><h3 id="wallTitle">便签墙</h3></div><button class="close-btn" data-close="wallOverlay" aria-label="关闭">×</button></div>
       <p class="panel-copy">大家留在地图上的话都在这里。点开一张，可以点赞、盖楼回复。</p>
+      <div class="search-row"><input type="search" id="wallSearchInput" placeholder="搜便签内容或昵称…"><select id="wallCohortSelect" aria-label="按届别筛选"></select><button id="wallSearchBtn" type="button">搜索</button></div>
       <div class="wall-grid" id="wallNotes"><div class="list-note">正在加载便签…</div></div>
       <button class="secondary-btn" id="wallMoreBtn" style="width:100%;margin-top:16px" hidden>再看一些</button>
     </div>
@@ -581,6 +634,7 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
     <div class="modal">
       <div class="modal-head"><div><div class="modal-kicker">THE PHOTO TREE</div><h3 id="treeTitle">照片树</h3></div><button class="close-btn" data-close="treeOverlay" aria-label="关闭">×</button></div>
       <p class="panel-copy">把照片挂在这棵树上，像当年系在榕树上的红绳。点开照片可以看大图、留言。</p>
+      <div class="search-row"><input type="search" id="treeSearchInput" placeholder="搜照片说明或昵称…"><select id="treeCohortSelect" aria-label="按届别筛选"></select><button id="treeSearchBtn" type="button">搜索</button></div>
       <div class="tree-stage"><div class="tree-canopy"></div><div class="tree-trunk"></div><div class="tree-photos" id="treePhotos"><div class="tree-empty">正在加载照片…</div></div></div>
       <div class="modal-actions"><button class="primary-btn" id="treeUploadBtn">挂一张照片上去</button></div>
       <div class="footer-note">每人最多上传 20 张照片，上传时会自动压缩。</div>
@@ -630,6 +684,8 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
       <div class="read-meta" style="margin-top:12px"><span class="author" id="photoAuthor"></span><span id="photoTaken"></span></div>
       <div class="read-content" id="photoCaptionText" style="font-size:15px;margin:10px 0"></div>
       <div class="read-actions">
+        <button class="primary-btn like-btn" id="photoLikeBtn">💛 点赞 0</button>
+        <button class="secondary-btn fav-btn" id="photoFavBtn">☆ 收藏</button>
         <button class="secondary-btn" id="photoDeleteBtn" hidden>删除这张照片</button>
         <button class="secondary-btn" id="photoReportBtn">举报</button>
       </div>
@@ -687,6 +743,70 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
   </div>
 
 </div>
+
+
+  <!-- ===== v3 overlays ===== -->
+  <div class="overlay" id="chooserOverlay" role="dialog" aria-modal="true" aria-label="在这里留下什么">
+    <div class="modal">
+      <div class="modal-head"><div><div class="modal-kicker">THIS PLACE</div><h3>在这里留下什么？</h3></div><button class="close-btn" data-close="chooserOverlay" aria-label="关闭">×</button></div>
+      <div class="map-chooser">
+        <button class="chooser-btn photo" id="chooserPhoto" type="button"><span class="chooser-emoji">📷</span>照片</button>
+        <button class="chooser-btn note" id="chooserNote" type="button"><span class="chooser-emoji">✉️</span>便签</button>
+      </div>
+      <p class="panel-copy" style="text-align:center">照片贴在这个位置，便签写下想说的话。</p>
+    </div>
+  </div>
+
+  <div class="overlay" id="notifOverlay" role="dialog" aria-modal="true" aria-labelledby="notifTitle">
+    <div class="modal">
+      <div class="modal-head"><div><div class="modal-kicker">NOTIFICATIONS</div><h3 id="notifTitle">通知</h3></div><button class="close-btn" data-close="notifOverlay" aria-label="关闭">×</button></div>
+      <div class="modal-actions" style="margin-bottom:12px"><button class="secondary-btn" id="notifReadAll" type="button">全部标为已读</button></div>
+      <div id="notifList"><div class="list-note">正在加载…</div></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="meOverlay" role="dialog" aria-modal="true" aria-labelledby="meTitle">
+    <div class="modal">
+      <div class="modal-head"><div><div class="modal-kicker">MY PAGE</div><h3 id="meTitle">我的主页</h3></div><button class="close-btn" data-close="meOverlay" aria-label="关闭">×</button></div>
+      <div id="meContent"><div class="list-note">正在加载…</div></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="leaderboardOverlay" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div class="modal">
+      <div class="modal-head"><div><div class="modal-kicker">MOST LOVED</div><h3 id="lbTitle">照片排行榜</h3></div><button class="close-btn" data-close="leaderboardOverlay" aria-label="关闭">×</button></div>
+      <p class="panel-copy">按点赞数排行，点开可以看照片、点赞与留言。</p>
+      <div id="lbList"><div class="list-note">正在加载…</div></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="treeholeOverlay" role="dialog" aria-modal="true" aria-labelledby="treeholeTitle">
+    <div class="modal">
+      <div class="modal-head"><div><div class="modal-kicker">LETTER TO FUTURE ME</div><h3 id="treeholeTitle">树洞信</h3></div><button class="close-btn" data-close="treeholeOverlay" aria-label="关闭">×</button></div>
+      <p class="panel-copy">写一封信给未来的自己。到了你选的日子，它会寄回你的邮箱。</p>
+      <div class="field"><label for="treeholeInput"><span>想对未来的自己说</span><span id="treeholeCount">0 / 2000</span></label>
+        <textarea id="treeholeInput" maxlength="2000" style="min-height:120px" placeholder="亲爱的未来的我……"></textarea></div>
+      <div class="field"><label for="treeholeDate">寄出日期</label><input id="treeholeDate" type="date"></div>
+      <button class="primary-btn" id="treeholeSubmit" type="button" style="width:100%">封好这封信 ✉️</button>
+      <div class="menu-section-title">我的树洞信</div>
+      <div id="treeholeMine"><div class="list-note">登录后查看。</div></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="tutorialOverlay" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle">
+    <div class="modal">
+      <div class="tutorial-card">
+        <div class="tutorial-emoji" id="tutorialEmoji">🌺</div>
+        <div class="tutorial-title" id="tutorialTitle">欢迎来到凤凰花开的路口</div>
+        <p class="tutorial-body" id="tutorialBody"></p>
+        <div class="tutorial-dots" id="tutorialDots"></div>
+        <div class="modal-actions">
+          <button class="secondary-btn" id="tutorialSkip" type="button">跳过</button>
+          <button class="primary-btn" id="tutorialNext" type="button">下一步</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
 <div class="overlay" id="authOverlay" role="dialog" aria-modal="true" aria-labelledby="authTitle">
   <div class="modal">
@@ -975,7 +1095,7 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
 (() => {
   'use strict';
   const MAP_WIDTH = 1500, MAP_HEIGHT = 2441;
-  const MIN_SCALE = 0.18, MAX_SCALE = 4.5, CLICK_THRESHOLD = 8;
+  const MIN_SCALE = 0.18, MAX_SCALE = 8, CLICK_THRESHOLD = 8;
   const STORAGE_KEY = 'phoenix_notes';
   const COLORS = ['pink','gold','sage','blue','peach','lilac'];
   const $ = id => document.getElementById(id);
@@ -1115,6 +1235,7 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
     layer.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
     layer.querySelectorAll('.marker').forEach(el => el.style.setProperty('--marker-scale', String(1 / scale)));
     layer.querySelectorAll('.photo-marker').forEach(el => { const k = Math.max(.55, Math.min(1.6, 0.55 / scale)); el.style.transform = 'scale(' + k + ')'; });
+    if (typeof scheduleCluster === 'function') scheduleCluster();
   }
   function clampTranslate() {
     const vw = viewport.clientWidth, vh = viewport.clientHeight;
@@ -1132,7 +1253,7 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
     clampTranslate(); applyTransform();
   }
   function renderMarkers() {
-    layer.querySelectorAll('.marker,.photo-marker').forEach(el => el.remove());
+    layer.querySelectorAll('.marker,.photo-marker,.cluster-bubble').forEach(el => el.remove());
     for (const note of notes) {
       const el = document.createElement('button');
       el.type = 'button'; el.className = 'marker'; el.dataset.id = String(note.id);
@@ -1192,6 +1313,7 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
     const paper = $('readPaper');
     paper.className = 'read-paper paper-' + (COLORS.includes(note.color) ? note.color : 'pink') + ' style-' + (note.style || 'plain');
     updateLikeButton(note);
+    updateFavButton($('noteFavBtn'), note.favorited_by_me);
     const u = currentUser();
     $('deleteBtn').hidden = !(note.is_mine || (u && u.is_admin));
     $('reportNoteBtn').hidden = !!note.is_mine;
@@ -1388,7 +1510,7 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
   $('importBtn').addEventListener('click',()=>$('importFile').click());
   $('importFile').addEventListener('change',e=>importBackup(e.target.files && e.target.files[0]));
   ['addOverlay','readOverlay','rulesOverlay','backupOverlay','wallOverlay','treeOverlay','uploadOverlay','photoOverlay','timelineOverlay','feedbackOverlay','importOverlay'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target.id===id)closeOverlay(id)}));
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAdd();closeRead();['rulesOverlay','backupOverlay','menuOverlay','timeOverlay','placeOverlay','photoWallOverlay','featureOverlay','bookmarkOverlay','wallOverlay','treeOverlay','uploadOverlay','photoOverlay','timelineOverlay','profileOverlay','feedbackOverlay','importOverlay'].forEach(closeOverlay)}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAdd();closeRead();['rulesOverlay','backupOverlay','menuOverlay','timeOverlay','placeOverlay','photoWallOverlay','featureOverlay','bookmarkOverlay','wallOverlay','treeOverlay','uploadOverlay','photoOverlay','timelineOverlay','profileOverlay','feedbackOverlay','importOverlay','chooserOverlay','notifOverlay','meOverlay','leaderboardOverlay','treeholeOverlay','tutorialOverlay'].forEach(closeOverlay)}});
   window.addEventListener('resize',()=>{clampTranslate();applyTransform()});
   if ('ResizeObserver' in window) new ResizeObserver(()=>{clampTranslate();applyTransform()}).observe(viewport);
 
@@ -1414,18 +1536,22 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
     menuAbout:[
       ['book-open','我们的原则与声明','项目价值、内容规则与隐私边界','principles'],
       ['clock','项目时间线','记录网站与资料整理的里程碑','timeline'],
-      ['help-circle','使用指南与常见问题','地图、便签墙、照片树和时光索引怎么用','guide']
+      ['help-circle','使用指南与常见问题','地图、便签墙、照片树和时光索引怎么用','guide'],
+      ['sprout','新手教程','再看一次分步引导','tutorial']
     ],
     menuDiscover:[
       ['shuffle','随机拾起一段回忆','从大家留下的便签中偶然遇见一段记忆','random'],
       ['calendar','历年今日','回看往年同一天的校园照片','today'],
       ['feather','便签墙','浏览大家留在地图上的话','wall'],
       ['sprout','照片树','挂在树上的校园照片','tree'],
-      ['bookmark','我的纪念书签','入站序号与专属书签，可保存图片','bookmark']
+      ['bookmark','我的纪念书签','入站序号与专属书签，可保存图片','bookmark'],
+      ['heart','照片排行榜','点赞最高的照片都在这里','leaderboard'],
+      ['heart','我的主页','我的便签、照片与收藏','me']
     ],
     menuBuild:[
       ['image','上传照片','挂到照片树，或贴到地图的任意角落','contribute'],
-      ['clock','时间汇总','按拍摄时间浏览全部照片','timelinePhotos']
+      ['clock','时间汇总','按拍摄时间浏览全部照片','timelinePhotos'],
+      ['feather','树洞信','写给未来的自己，到期寄回邮箱','treehole']
     ],
     menuCare:[
       ['message-circle','反馈通道','提交建议、感谢或问题，并查看回复','feedback'],
@@ -1455,6 +1581,10 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
   function handleMenuAction(action,title) {
     closeOverlay('menuOverlay');
     if (action==='bookmark') { openBookmark(); return; }
+    if (action==='leaderboard') { openLeaderboard(); return; }
+    if (action==='me') { openMe(); return; }
+    if (action==='treehole') { openTreehole(); return; }
+    if (action==='tutorial') { openTutorial(); return; }
     if (action==='wall') { openWall(); return; }
     if (action==='tree') { openTree(); return; }
     if (action==='contribute') { openUpload({dest:'tree'}); return; }
@@ -1558,8 +1688,14 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
     if (u && u.member_no) {
       const no = document.createElement('span'); no.className='bm-no'; no.textContent='No.' + u.member_no;
       numberEl.append(document.createTextNode('入站序号 · '), no);
-      const photo = card && bookmarkPhotos.concat(['IMG_4772.jpeg']).includes(card.photo) ? card.photo : bookmarkPhotos[0];
-      $('bookmarkImage').src = photo;
+      const apiBase = window.PhoenixAuth ? window.PhoenixAuth.apiBase : '';
+      let photoSrc = bookmarkPhotos[0];
+      if (card && card.photo_url) photoSrc = card.photo_url.startsWith('/api/') ? apiBase + card.photo_url : card.photo_url;
+      else if (card && card.photo) photoSrc = /^bookmark-\d+\.jpg$/.test(card.photo) ? apiBase + '/api/assets/' + card.photo : card.photo;
+      $('bookmarkImage').src = photoSrc;
+      const orient = card && card.orientation === 'landscape' ? 'landscape' : 'portrait';
+      $('bookmarkCard').classList.toggle('landscape', orient === 'landscape');
+      $('bookmarkCard').classList.toggle('portrait', orient !== 'landscape');
       $('bookmarkOverlayQuote').textContent = (card && card.quote) || bookmarkQuotes[0];
       $('bookmarkFooterMessage').textContent = (u.nickname || '同学') + (authorLabelOf(u) ? ' · ' + authorLabelOf(u) : '') + '，愿你走过很远的路，仍记得来时的方向。';
       $('bookmarkIntro').textContent = '这是你的专属纪念书签：序号独一无二，照片与文案在邮箱验证时为你抽定，之后不会改变。';
@@ -1577,8 +1713,12 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
   function shuffleBookmark(previewOnly) {
     const u = currentUser();
     if (u && u.member_no && !previewOnly) { renderBookmark(); return; }
-    const image=bookmarkPhotos[Math.floor(Math.random()*bookmarkPhotos.length)];
-    $('bookmarkImage').src=image;
+    const pool=[['bookmark-01.jpg','landscape'],['bookmark-02.jpg','landscape'],['bookmark-03.jpg','portrait'],['bookmark-04.jpg','landscape'],['bookmark-05.jpg','landscape'],['bookmark-06.jpg','landscape'],['bookmark-07.jpg','landscape'],['bookmark-08.jpg','portrait'],['bookmark-09.jpg','portrait'],['bookmark-10.jpg','landscape'],['bookmark-11.jpg','landscape'],['bookmark-12.jpg','portrait'],['bookmark-13.jpg','portrait'],['bookmark-14.jpg','portrait'],['bookmark-15.jpg','portrait'],['bookmark-16.jpg','portrait']];
+    const picked=pool[Math.floor(Math.random()*pool.length)];
+    const apiBase2 = window.PhoenixAuth ? window.PhoenixAuth.apiBase : '';
+    $('bookmarkImage').src=apiBase2 + '/api/assets/' + picked[0];
+    $('bookmarkCard').classList.toggle('landscape', picked[1] === 'landscape');
+    $('bookmarkCard').classList.toggle('portrait', picked[1] !== 'landscape');
     $('bookmarkOverlayQuote').textContent=bookmarkQuotes[Math.floor(Math.random()*bookmarkQuotes.length)];
     $('bookmarkFooterMessage').textContent=bookmarkFooters[Math.floor(Math.random()*bookmarkFooters.length)];
     $('bookmarkSaveNote').textContent='预览书签可以换一张看看；登录并验证邮箱后，序号、照片与文案会为你固定下来。';
@@ -1588,7 +1728,8 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
     // Native canvas export without external libraries: render a clean shareable card from the selected photo and text.
     try {
       const img=$('bookmarkImage');
-      const canvas=document.createElement('canvas'); canvas.width=900; canvas.height=1500;
+      const landscapeCard=$('bookmarkCard').classList.contains('landscape');
+      const canvas=document.createElement('canvas'); canvas.width=landscapeCard?1500:900; canvas.height=landscapeCard?1050:1500;
       const ctx=canvas.getContext('2d'); if(!ctx) throw new Error('当前浏览器不支持图片生成');
       ctx.fillStyle='#fff9ee';ctx.fillRect(0,0,900,1500);
       ctx.fillStyle='#594b3d';ctx.textAlign='center';ctx.font='36px serif';ctx.fillText('凤凰花开的路口',450,90);
@@ -1710,7 +1851,7 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
     const text = $('noteContent').value.trim();
     preview.textContent = text || '预览：写下的话会这样留在地图上。';
   }
-  function openAddOrPhoto(x, y) { openAdd(x, y); }
+  function openAddOrPhoto(x, y) { showMapChooser(x, y); }
 
   // ---- shared notes ----
   async function fetchAllPages(path, key) {
@@ -1741,22 +1882,23 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
   }
   function openWall() {
     openOverlay('wallOverlay');
-    wallShown = 0;
+    wallList = null; wallShown = 0;
     renderWall();
     if (!notesLoaded) loadSharedNotes().then(renderWall);
   }
   function renderWall() {
     const grid = $('wallNotes');
     grid.replaceChildren();
-    if (!notes.length) {
+    const list = wallList || notes;
+    if (!list.length) {
       const empty = document.createElement('div'); empty.className = 'list-note';
-      empty.textContent = notesLoaded ? '便签墙还空着。去地图上留下第一张吧。' : '正在加载便签…';
+      empty.textContent = (wallList ? '没有找到符合的便签，换个关键词试试。' : notesLoaded ? '便签墙还空着。去地图上留下第一张吧。' : '正在加载便签…');
       grid.appendChild(empty);
       $('wallMoreBtn').hidden = true;
       return;
     }
-    wallShown = Math.min(notes.length, Math.max(wallShown, 40));
-    notes.slice(0, wallShown).forEach(note => {
+    wallShown = Math.min(list.length, Math.max(wallShown, 40));
+    list.slice(0, wallShown).forEach(note => {
       const card = document.createElement('button');
       card.type = 'button';
       card.className = 'wall-card paper-' + (COLORS.includes(note.color) ? note.color : 'pink') + ' style-' + (note.style || 'plain');
@@ -1770,7 +1912,7 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
       card.addEventListener('click', () => { closeOverlay('wallOverlay'); openRead(note.id); });
       grid.appendChild(card);
     });
-    $('wallMoreBtn').hidden = wallShown >= notes.length;
+    $('wallMoreBtn').hidden = wallShown >= list.length;
   }
 
   // ---- replies (盖楼 + @) ----
@@ -1922,20 +2064,8 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
     const loading = document.createElement('div'); loading.className = 'tree-empty'; loading.textContent = '正在加载照片…';
     wrap.appendChild(loading);
     try {
-      const photos = await fetchPhotos('?on_tree=1');
-      wrap.replaceChildren();
-      if (!photos.length) {
-        const empty = document.createElement('div'); empty.className = 'tree-empty';
-        empty.textContent = '树上还没有照片。挂上第一张吧，像系上第一根红绳。';
-        wrap.appendChild(empty);
-        return;
-      }
-      photos.forEach(photo => {
-        const thumb = makePhotoThumb(photo, 'tree-photo');
-        const seed = String(photo.id).split('').reduce((a, c) => a + c.charCodeAt(0), 0);
-        thumb.style.transform = 'rotate(' + ((seed % 7) - 3) + 'deg)';
-        wrap.appendChild(thumb);
-      });
+      treePhotosAll = await fetchPhotos('?on_tree=1');
+      renderTreePhotos(treePhotosAll);
     } catch (err) {
       wrap.replaceChildren();
       const fail = document.createElement('div'); fail.className = 'tree-empty';
@@ -1943,7 +2073,23 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
       wrap.appendChild(fail);
     }
   }
-  async function loadPlacePhotos() {
+  function renderTreePhotos(photos) {
+    const wrap = $('treePhotos');
+    wrap.replaceChildren();
+    if (!photos.length) {
+      const empty = document.createElement('div'); empty.className = 'tree-empty';
+      empty.textContent = treePhotosAll && treePhotosAll.length ? '没有符合的照片，换个关键词试试。' : '树上还没有照片。挂上第一张吧，像系上第一根红绳。';
+      wrap.appendChild(empty);
+      return;
+    }
+    photos.forEach(photo => {
+      const thumb = makePhotoThumb(photo, 'tree-photo');
+      const seed = String(photo.id).split('').reduce((a, c) => a + c.charCodeAt(0), 0);
+      thumb.style.transform = 'rotate(' + ((seed % 7) - 3) + 'deg)';
+      wrap.appendChild(thumb);
+    });
+  }
+async function loadPlacePhotos() {
     const place = CAMPUS_PLACES.find(p => p.id === currentPlaceId);
     if (!place) return;
     const grid = $('wallGrid'), empty = $('photoWallEmpty');
@@ -1958,6 +2104,7 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
     } else if (year) params.set('year', year);
     try {
       const photos = await fetchPhotos('?' + params.toString());
+      placePhotosAll = photos;
       renderPhotoGrid(grid, photos);
       empty.hidden = photos.length > 0;
       if (!photos.length) empty.textContent = '这个时间范围里，这里还没有照片。你可以成为第一个把照片贴在这里的人。';
@@ -1977,6 +2124,8 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
     const u = currentUser();
     $('photoDeleteBtn').hidden = !(photo.is_mine || (u && u.is_admin));
     $('photoReportBtn').hidden = !!photo.is_mine;
+    updatePhotoLikeButton(photo);
+    updateFavButton($('photoFavBtn'), photo.favorited_by_me);
     $('photoCommentInput').value = '';
     openOverlay('photoOverlay');
     loadPhotoComments(photo.id);
@@ -2372,6 +2521,650 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
     } catch (err) { toast(err && err.message ? err.message : '导入失败，请稍后重试'); }
   }
 
+
+  // ================= v3 第三批 =================
+  let chooserPos = null;
+  function showMapChooser(x, y) {
+    chooserPos = {x, y};
+    openOverlay('chooserOverlay');
+  }
+  function cohortOptions(el) {
+    el.replaceChildren();
+    const all = document.createElement('option'); all.value = ''; all.textContent = '全部届别'; el.appendChild(all);
+    const now = new Date().getFullYear();
+    for (let y = now; y >= 2018; y--) {
+      const o = document.createElement('option'); o.value = String(y); o.textContent = String(y).slice(2) + ' 届'; el.appendChild(o);
+    }
+  }
+
+  // ---- 地图聚合：缩小时数字气泡 ----
+  let clusterTimer = null, clusterOn = false;
+  function scheduleCluster() {
+    if (clusterTimer) return;
+    clusterTimer = setTimeout(() => { clusterTimer = null; updateClusters(); }, 120);
+  }
+  function updateClusters() {
+    layer.querySelectorAll('.cluster-bubble').forEach(el => el.remove());
+    const markers = Array.from(layer.querySelectorAll('.marker,.photo-marker'));
+    if (scale >= 0.5 || markers.length < 8) {
+      if (clusterOn) markers.forEach(el => { el.style.visibility = ''; });
+      clusterOn = false;
+      return;
+    }
+    clusterOn = true;
+    const cell = 120 / scale; // 屏幕上约 120px 一格
+    const groups = new Map();
+    markers.forEach(el => {
+      const x = parseFloat(el.style.left), y = parseFloat(el.style.top);
+      const key = Math.floor(x / cell) + ':' + Math.floor(y / cell);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push({el, x, y});
+    });
+    groups.forEach(group => {
+      if (group.length < 3) { group.forEach(g => { g.el.style.visibility = ''; }); return; }
+      group.forEach(g => { g.el.style.visibility = 'hidden'; });
+      const cx = group.reduce((a, g) => a + g.x, 0) / group.length;
+      const cy = group.reduce((a, g) => a + g.y, 0) / group.length;
+      const bubble = document.createElement('button');
+      bubble.type = 'button'; bubble.className = 'cluster-bubble';
+      bubble.textContent = String(group.length);
+      bubble.style.left = cx + 'px'; bubble.style.top = cy + 'px';
+      bubble.style.transform = 'scale(' + (1 / scale) + ')';
+      bubble.setAttribute('aria-label', '这里有 ' + group.length + ' 段记忆，点开放大');
+      bubble.addEventListener('click', event => {
+        event.stopPropagation();
+        const target = Math.min(MAX_SCALE, Math.max(scale * 2.2, 0.55));
+        scale = target;
+        tx = viewport.clientWidth / 2 - cx * scale;
+        ty = viewport.clientHeight / 2 - cy * scale;
+        clampTranslate();
+        layer.style.transition = 'transform .55s cubic-bezier(.2,.75,.2,1)';
+        applyTransform();
+        setTimeout(() => { layer.style.transition = ''; updateClusters(); }, 600);
+      });
+      layer.appendChild(bubble);
+    });
+  }
+
+  // ---- 通知红点 ----
+  let notifTimer = null;
+  function setNotifBadge(n) {
+    const badge = $('notifBadge');
+    if (!badge) return;
+    badge.hidden = !n;
+    badge.textContent = n > 99 ? '99+' : String(n || '');
+  }
+  async function refreshNotifBadge() {
+    if (!currentUser()) { setNotifBadge(0); return; }
+    try {
+      const data = await api('/api/notifications');
+      setNotifBadge(data.unread || 0);
+    } catch (_) { /* badge stays */ }
+  }
+  const NOTIF_TEXT = {
+    note_reply: '回复了你的便签',
+    photo_comment: '评论了你的照片',
+    photo_like: '赞了你的照片',
+    note_like: '赞了你的便签',
+  };
+  async function openNotifications() {
+    if (!requireLogin('查看通知')) return;
+    openOverlay('notifOverlay');
+    const wrap = $('notifList');
+    wrap.replaceChildren();
+    const loading = document.createElement('div'); loading.className = 'list-note'; loading.textContent = '正在加载…';
+    wrap.appendChild(loading);
+    try {
+      const data = await api('/api/notifications');
+      const items = data.items || [];
+      setNotifBadge(data.unread || 0);
+      wrap.replaceChildren();
+      if (!items.length) {
+        const empty = document.createElement('div'); empty.className = 'list-note';
+        empty.textContent = '还没有通知。有人回复你的便签、评论或点赞你的照片时，会出现在这里。';
+        wrap.appendChild(empty);
+        return;
+      }
+      items.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'notif-item' + (item.is_read ? '' : ' unread');
+        const dot = document.createElement('span'); dot.className = 'notif-dot' + (item.is_read ? ' read' : '');
+        const body = document.createElement('span'); body.className = 'notif-body';
+        const text = document.createElement('span'); text.className = 'notif-text';
+        const who = item.actor && item.actor.nickname ? item.actor.nickname : '一位同学';
+        text.textContent = who + ' ' + (NOTIF_TEXT[item.type] || '和你互动了');
+        body.appendChild(text);
+        if (item.excerpt) {
+          const ex = document.createElement('span'); ex.className = 'notif-excerpt'; ex.textContent = '「' + item.excerpt + '」';
+          body.appendChild(ex);
+        }
+        const time = document.createElement('span'); time.className = 'notif-time'; time.textContent = formatTime(item.created_at);
+        btn.append(dot, body, time);
+        btn.addEventListener('click', async () => {
+          try { await api('/api/notifications/' + encodeURIComponent(item.id) + '/read', {method: 'POST'}); } catch (_) {}
+          refreshNotifBadge();
+          closeOverlay('notifOverlay');
+          if (item.target_type === 'note') {
+            if (!notes.find(n => String(n.id) === String(item.target_id))) await loadSharedNotes();
+            openRead(item.target_id);
+          } else if (item.target_type === 'photo') {
+            const found = mapPhotos.find(p => String(p.id) === String(item.target_id));
+            if (found) openPhoto(found);
+            else {
+              try {
+                const photos = await fetchPhotos('');
+                const ph = photos.find(p => String(p.id) === String(item.target_id));
+                if (ph) openPhoto(ph); else toast('这张照片已经不在了');
+              } catch (_) { toast('照片加载失败'); }
+            }
+          }
+        });
+        wrap.appendChild(btn);
+      });
+    } catch (err) {
+      wrap.replaceChildren();
+      const fail = document.createElement('div'); fail.className = 'list-note';
+      fail.textContent = err && err.message ? err.message : '通知加载失败';
+      wrap.appendChild(fail);
+    }
+  }
+
+  // ---- 收藏 ----
+  async function toggleFavorite(type, item, btn) {
+    if (!requireLogin('收藏')) return;
+    const fav = !!item.favorited_by_me;
+    try {
+      const data = await api('/api/favorites/' + type + '/' + encodeURIComponent(item.id),
+        {method: fav ? 'DELETE' : 'PUT'});
+      item.favorited_by_me = !!data.favorited;
+      updateFavButton(btn, item.favorited_by_me);
+      toast(item.favorited_by_me ? '已收藏，在「我的主页」里能找到' : '已取消收藏');
+    } catch (err) { toast(err && err.message ? err.message : '收藏失败'); }
+  }
+  function updateFavButton(btn, fav) {
+    if (!btn) return;
+    btn.classList.toggle('liked', !!fav);
+    btn.textContent = fav ? '⭐ 已收藏' : '☆ 收藏';
+  }
+
+  // ---- 照片点赞 ----
+  function updatePhotoLikeButton(photo) {
+    const btn = $('photoLikeBtn');
+    if (!btn) return;
+    btn.classList.toggle('liked', !!(photo && photo.liked_by_me));
+    btn.textContent = (photo && photo.liked_by_me ? '❤️ 已点赞 ' : '💛 点赞 ') + ((photo && photo.like_count) || 0);
+  }
+  async function togglePhotoLike() {
+    if (!currentPhoto) return;
+    if (!requireLogin('点赞')) return;
+    const liked = !!currentPhoto.liked_by_me;
+    try {
+      const data = await api('/api/photos/' + encodeURIComponent(currentPhoto.id) + '/like',
+        {method: liked ? 'DELETE' : 'PUT'});
+      currentPhoto.like_count = data.like_count;
+      currentPhoto.liked_by_me = data.liked;
+      updatePhotoLikeButton(currentPhoto);
+    } catch (err) { toast(err && err.message ? err.message : '点赞失败'); }
+  }
+
+  // ---- 排行榜 ----
+  async function openLeaderboard() {
+    openOverlay('leaderboardOverlay');
+    const wrap = $('lbList');
+    wrap.replaceChildren();
+    const loading = document.createElement('div'); loading.className = 'list-note'; loading.textContent = '正在加载…';
+    wrap.appendChild(loading);
+    try {
+      const data = await api('/api/photos/leaderboard?limit=50');
+      const photos = data.photos || [];
+      wrap.replaceChildren();
+      if (!photos.length) {
+        const empty = document.createElement('div'); empty.className = 'list-note';
+        empty.textContent = '还没有照片上榜。上传照片、给喜欢的照片点赞，这里就会热闹起来。';
+        wrap.appendChild(empty);
+        return;
+      }
+      photos.forEach((photo, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'lb-item';
+        const rank = document.createElement('span'); rank.className = 'lb-rank';
+        rank.textContent = ['🥇', '🥈', '🥉'][i] || String(i + 1);
+        const img = document.createElement('img'); img.className = 'lb-thumb'; img.alt = ''; img.loading = 'lazy'; img.src = photoUrl(photo);
+        const body = document.createElement('span'); body.className = 'lb-body';
+        const cap = document.createElement('span'); cap.className = 'lb-caption';
+        cap.textContent = photo.caption || '（没有说明的照片）';
+        const meta = document.createElement('span'); meta.className = 'lb-meta';
+        const author = document.createElement('span'); renderAuthorInto(author, photo.author);
+        meta.append(author, document.createTextNode(' · ' + takenLabel(photo)));
+        body.append(cap, meta);
+        const stats = document.createElement('span'); stats.className = 'lb-meta';
+        stats.textContent = '💛 ' + (photo.like_count || 0) + ' · 💬 ' + (photo.comment_count || 0);
+        btn.append(rank, img, body, stats);
+        btn.addEventListener('click', () => { closeOverlay('leaderboardOverlay'); openPhoto(photo); });
+        wrap.appendChild(btn);
+      });
+    } catch (err) {
+      wrap.replaceChildren();
+      const fail = document.createElement('div'); fail.className = 'list-note';
+      fail.textContent = err && err.message ? err.message : '排行榜加载失败';
+      wrap.appendChild(fail);
+    }
+  }
+
+  // ---- 个人主页 ----
+  async function openMe() {
+    if (!requireLogin('查看个人主页')) return;
+    openOverlay('meOverlay');
+    const wrap = $('meContent');
+    wrap.replaceChildren();
+    const loading = document.createElement('div'); loading.className = 'list-note'; loading.textContent = '正在加载…';
+    wrap.appendChild(loading);
+    try {
+      const [home, favs] = await Promise.all([api('/api/me/home'), api('/api/me/favorites')]);
+      const u = home.user || currentUser() || {};
+      const counts = home.counts || {};
+      wrap.replaceChildren();
+      const head = document.createElement('div'); head.className = 'me-head';
+      const avatar = document.createElement('div'); avatar.className = 'me-avatar'; avatar.textContent = '🌺';
+      const headCopy = document.createElement('div');
+      const name = document.createElement('div'); name.style.cssText = 'font-size:18px;font-weight:700';
+      renderAuthorInto(name, u);
+      const sub = document.createElement('div'); sub.className = 'panel-copy'; sub.style.margin = '2px 0 0';
+      sub.textContent = u.member_no ? '第 ' + u.member_no + ' 位来到这里的同学' : '';
+      headCopy.append(name, sub);
+      head.append(avatar, headCopy);
+      wrap.appendChild(head);
+      const countsRow = document.createElement('div'); countsRow.className = 'me-counts';
+      [['便签', counts.notes], ['照片', counts.photos], ['收藏', counts.favorites], ['未读通知', counts.unread_notifications]]
+        .forEach(([label, n]) => {
+          const cell = document.createElement('div'); cell.className = 'me-count';
+          const b = document.createElement('b'); b.textContent = String(n || 0);
+          const s = document.createElement('span'); s.textContent = label;
+          cell.append(b, s); countsRow.appendChild(cell);
+        });
+      wrap.appendChild(countsRow);
+      const actions = document.createElement('div'); actions.className = 'modal-actions';
+      const bmBtn = document.createElement('button'); bmBtn.type = 'button'; bmBtn.className = 'primary-btn'; bmBtn.textContent = '🎟 我的纪念书签';
+      bmBtn.addEventListener('click', () => { closeOverlay('meOverlay'); openBookmark(); });
+      const notifBtn = document.createElement('button'); notifBtn.type = 'button'; notifBtn.className = 'secondary-btn'; notifBtn.textContent = '🔔 通知';
+      notifBtn.addEventListener('click', () => { closeOverlay('meOverlay'); openNotifications(); });
+      actions.append(bmBtn, notifBtn);
+      wrap.appendChild(actions);
+      const section = (title) => {
+        const t = document.createElement('div'); t.className = 'menu-section-title'; t.textContent = title;
+        wrap.appendChild(t);
+      };
+      const noteCards = (list, emptyText) => {
+        if (!list.length) {
+          const e = document.createElement('div'); e.className = 'list-note'; e.textContent = emptyText; wrap.appendChild(e); return;
+        }
+        list.slice(0, 30).forEach(note => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'wall-card paper-' + (COLORS.includes(note.color) ? note.color : 'pink') + ' style-' + (note.style || 'plain');
+          card.style.cssText = 'width:100%;text-align:left;margin-bottom:9px';
+          const body = document.createElement('span'); body.className = 'wc-body'; body.textContent = note.content;
+          const meta = document.createElement('span'); meta.className = 'wc-meta';
+          meta.textContent = '💛 ' + (note.like_count || 0) + ' · 回复 ' + (note.reply_count || 0) + ' · ' + formatTime(note.created_at);
+          card.append(body, meta);
+          card.addEventListener('click', async () => {
+            closeOverlay('meOverlay');
+            if (!notes.find(n => String(n.id) === String(note.id))) notes = [note, ...notes];
+            openRead(note.id);
+          });
+          wrap.appendChild(card);
+        });
+      };
+      const photoGrid = (list, emptyText) => {
+        if (!list.length) {
+          const e = document.createElement('div'); e.className = 'list-note'; e.textContent = emptyText; wrap.appendChild(e); return;
+        }
+        const grid = document.createElement('div'); grid.className = 'photo-grid';
+        list.forEach(photo => {
+          const thumb = makePhotoThumb(photo, 'photo-thumb');
+          thumb.addEventListener('click', () => closeOverlay('meOverlay'), {once: true});
+          grid.appendChild(thumb);
+        });
+        wrap.appendChild(grid);
+      };
+      section('我的便签');
+      noteCards(home.notes || [], '还没有便签。点地图任意位置，留下一张吧。');
+      section('我的照片');
+      photoGrid(home.photos || [], '还没有照片。挂一张到照片树上吧。');
+      section('我的收藏 · 便签');
+      noteCards(favs.notes || [], '还没有收藏便签。看到喜欢的，点 ☆ 收藏。');
+      section('我的收藏 · 照片');
+      photoGrid(favs.photos || [], '还没有收藏照片。');
+    } catch (err) {
+      wrap.replaceChildren();
+      const fail = document.createElement('div'); fail.className = 'list-note';
+      fail.textContent = err && err.message ? err.message : '主页加载失败';
+      wrap.appendChild(fail);
+    }
+  }
+
+  // ---- 树洞信 ----
+  async function openTreehole() {
+    if (!requireLogin('写树洞信')) return;
+    openOverlay('treeholeOverlay');
+    const dateEl = $('treeholeDate');
+    const tomorrow = new Date(Date.now() + 86400000);
+    dateEl.min = tomorrow.toISOString().slice(0, 10);
+    if (!dateEl.value) {
+      const nextYear = new Date(); nextYear.setFullYear(nextYear.getFullYear() + 1);
+      dateEl.value = nextYear.toISOString().slice(0, 10);
+    }
+    loadMyTreehole();
+  }
+  async function loadMyTreehole() {
+    const wrap = $('treeholeMine');
+    wrap.replaceChildren();
+    const loading = document.createElement('div'); loading.className = 'list-note'; loading.textContent = '正在加载…';
+    wrap.appendChild(loading);
+    try {
+      const data = await api('/api/treehole/mine');
+      const items = data.items || [];
+      wrap.replaceChildren();
+      if (!items.length) {
+        const e = document.createElement('div'); e.className = 'list-note';
+        e.textContent = '还没有树洞信。写给一年后的自己，或者毕业那天的自己。';
+        wrap.appendChild(e);
+        return;
+      }
+      items.forEach(item => {
+        const card = document.createElement('div'); card.className = 'treehole-item';
+        const body = document.createElement('div'); body.textContent = item.content || '';
+        const meta = document.createElement('div'); meta.className = 'treehole-meta';
+        const when = document.createElement('span');
+        const deliver = new Date(item.deliver_at);
+        when.textContent = item.delivered_at
+          ? '已于 ' + deliver.getFullYear() + '年' + (deliver.getMonth() + 1) + '月' + deliver.getDate() + '日寄出'
+          : '将在 ' + deliver.getFullYear() + '年' + (deliver.getMonth() + 1) + '月' + deliver.getDate() + '日寄到你的邮箱';
+        meta.appendChild(when);
+        if (!item.delivered_at) {
+          const del = document.createElement('button'); del.type = 'button'; del.className = 'mini-btn danger'; del.textContent = '删掉这封信';
+          del.addEventListener('click', async () => {
+            if (!confirm('确定删掉这封还没寄出的信吗？')) return;
+            try { await api('/api/treehole/' + encodeURIComponent(item.id), {method: 'DELETE'}); toast('已删掉'); loadMyTreehole(); }
+            catch (err) { toast(err && err.message ? err.message : '删除失败'); }
+          });
+          meta.appendChild(del);
+        }
+        card.append(body, meta);
+        wrap.appendChild(card);
+      });
+    } catch (err) {
+      wrap.replaceChildren();
+      const fail = document.createElement('div'); fail.className = 'list-note';
+      fail.textContent = err && err.message ? err.message : '加载失败';
+      wrap.appendChild(fail);
+    }
+  }
+  async function submitTreehole() {
+    const content = $('treeholeInput').value.trim();
+    if (!content) { toast('先写下想说的话吧'); return; }
+    const dateVal = $('treeholeDate').value;
+    if (!dateVal) { toast('选一个寄出日期吧'); return; }
+    const deliverAt = new Date(dateVal + 'T09:00:00').getTime();
+    if (!Number.isFinite(deliverAt) || deliverAt <= Date.now()) { toast('寄出日期要选未来的日子'); return; }
+    const btn = $('treeholeSubmit'); btn.disabled = true;
+    try {
+      await api('/api/treehole', {method: 'POST', body: JSON.stringify({content, deliver_at: deliverAt})});
+      $('treeholeInput').value = ''; $('treeholeCount').textContent = '0 / 2000';
+      toast('封好了。到了那天，它会回到你的邮箱 ✉️');
+      loadMyTreehole();
+    } catch (err) { toast(err && err.message ? err.message : '封信失败，请稍后重试'); }
+    finally { btn.disabled = false; }
+  }
+
+  // ---- 新手教程 ----
+  const TUTORIAL_STEPS = [
+    ['🌺', '欢迎来到凤凰花开的路口', '这是南宁四中五象凤凰校区的回忆地图。拖动探索校园，双指可以缩放，右上角 ☰ 是菜单。'],
+    ['📷', '点地图，留照片或便签', '轻点地图任意位置，会弹出两个大圆按钮：左边贴照片，右边留便签。就这么简单。'],
+    ['🌳', '照片树与便签墙', '照片可以挂到照片树上，便签会在便签墙汇集。底部按钮就能进去，还能搜索、按届别筛选。'],
+    ['◷', '时光索引', '左上角的时间条按拍摄年份筛选地图照片；时间汇总按时间浏览全部照片，找回那一年的样子。'],
+    ['🎟', '你的入站序号书签', '注册验证后，你会得到独一无二的入站序号和专属书签，还能生成带二维码的分享海报。'],
+    ['🔔', '别忘了看通知', '有人回复你的便签、评论或点赞你的照片，右上角铃铛会亮红点。教程随时能在菜单里重看。'],
+  ];
+  let tutorialIndex = 0;
+  function showTutorialStep(i) {
+    tutorialIndex = Math.max(0, Math.min(TUTORIAL_STEPS.length - 1, i));
+    const [emoji, title, body] = TUTORIAL_STEPS[tutorialIndex];
+    $('tutorialEmoji').textContent = emoji;
+    $('tutorialTitle').textContent = title;
+    $('tutorialBody').textContent = body;
+    const dots = $('tutorialDots');
+    dots.replaceChildren();
+    TUTORIAL_STEPS.forEach((_, j) => {
+      const d = document.createElement('span');
+      if (j === tutorialIndex) d.className = 'on';
+      dots.appendChild(d);
+    });
+    $('tutorialNext').textContent = tutorialIndex === TUTORIAL_STEPS.length - 1 ? '开始逛逛' : '下一步';
+  }
+  function openTutorial() {
+    openOverlay('tutorialOverlay');
+    showTutorialStep(0);
+  }
+  function closeTutorial() {
+    closeOverlay('tutorialOverlay');
+    try { localStorage.setItem('phoenix_tutorial_seen', '1'); } catch (_) {}
+  }
+  function maybeShowTutorial() {
+    let seen = false;
+    try { seen = localStorage.getItem('phoenix_tutorial_seen') === '1'; } catch (_) {}
+    if (seen) return;
+    const intro = $('phoenix-intro');
+    const check = () => {
+      if (!intro || intro.hidden || intro.classList.contains('leaving')) {
+        setTimeout(openTutorial, 700);
+      } else setTimeout(check, 800);
+    };
+    setTimeout(check, 1200);
+  }
+
+  // ---- 进站标语轮换 ----
+  const SLOGANS = [
+    '有些故事，<br>留在路过的地方。',
+    '凤凰花开的时候，<br>我们都曾在这里。',
+    '在凤凰花开的路口，<br>我们说好再见。',
+    '晚自习下课的走廊，<br>风都是甜的。',
+    '我们把青春，<br>留在了五象的风里。',
+    '校门口的凤凰花，<br>年年开，年年等。',
+  ];
+  function initSloganRotation() {
+    const el = $('welcomeSlogan');
+    if (!el) return;
+    let i = 0;
+    setInterval(() => {
+      el.classList.add('fading');
+      setTimeout(() => {
+        i = (i + 1) % SLOGANS.length;
+        el.innerHTML = SLOGANS[i];
+        el.classList.remove('fading');
+      }, 620);
+    }, 6500);
+  }
+
+  // ---- 地图图层切换 ----
+  const MAP_LAYERS = [
+    ['satellite', '卫星图', 'IMG_4772.jpeg'],
+    ['line', '线条版', '/api/assets/map-line.jpg'],
+    ['cartoon', '卡通版', '/api/assets/map-cartoon.jpg'],
+  ];
+  let mapLayerIndex = 0;
+  function applyMapLayer(idx, announce) {
+    mapLayerIndex = ((idx % MAP_LAYERS.length) + MAP_LAYERS.length) % MAP_LAYERS.length;
+    const [key, label, src] = MAP_LAYERS[mapLayerIndex];
+    const base = window.PhoenixAuth ? window.PhoenixAuth.apiBase : '';
+    mapImg.src = src.startsWith('/api/') ? base + src : src;
+    const btn = $('layerBtn');
+    if (btn) btn.textContent = label.slice(0, 2);
+    try { localStorage.setItem('phoenix_map_layer', key); } catch (_) {}
+    if (announce) toast('已切换到' + label + '地图');
+  }
+  function initMapLayer() {
+    let saved = '';
+    try { saved = localStorage.getItem('phoenix_map_layer') || ''; } catch (_) {}
+    const idx = MAP_LAYERS.findIndex(l => l[0] === saved);
+    if (idx > 0) applyMapLayer(idx, false);
+    else { const btn = $('layerBtn'); if (btn) btn.textContent = '卫星'; }
+  }
+
+  // ---- 搜索与届别筛选 ----
+  let wallList = null;
+  async function searchWall() {
+    const q = $('wallSearchInput').value.trim();
+    const cohort = $('wallCohortSelect').value;
+    if (!q && !cohort) { wallList = null; wallShown = 0; renderWall(); return; }
+    const params = new URLSearchParams();
+    if (q) params.set('q', q);
+    if (cohort) params.set('cohort', cohort);
+    try {
+      wallList = await fetchAllPages('/api/notes?' + params.toString(), 'notes');
+      wallShown = 0;
+      renderWall();
+      if (!wallList.length) toast('没有找到符合的便签');
+    } catch (err) { toast(err && err.message ? err.message : '搜索失败'); }
+  }
+  function filterPhotosClient(photos, q, cohort) {
+    return photos.filter(photo => {
+      if (cohort && String(photo.author && photo.author.cohort) !== String(cohort)) return false;
+      if (q) {
+        const hay = ((photo.caption || '') + ' ' + ((photo.author && photo.author.nickname) || '')).toLowerCase();
+        if (!hay.includes(q.toLowerCase())) return false;
+      }
+      return true;
+    });
+  }
+  let treePhotosAll = null, placePhotosAll = null;
+
+  // ---- 分享海报（书签 + 二维码） ----
+  async function saveSharePoster() {
+    const u = currentUser();
+    if (!u || !u.member_no) { toast('登录并验证邮箱后，就能生成你的专属海报'); return; }
+    const btn = $('sharePosterBtn');
+    btn.disabled = true; btn.textContent = '生成中…';
+    try {
+      const landscape = $('bookmarkCard').classList.contains('landscape');
+      const W = landscape ? 1500 : 900, H = landscape ? 1000 : 1500;
+      const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff9ee'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#594b3d'; ctx.textAlign = 'center'; ctx.font = '40px serif';
+      ctx.fillText('凤凰花开的路口', W / 2, 84);
+      const source = new Image(); source.crossOrigin = 'anonymous'; source.src = $('bookmarkImage').src;
+      await new Promise((resolve, reject) => {
+        if (source.complete && source.naturalWidth) resolve();
+        else { source.onload = resolve; source.onerror = reject; }
+      });
+      const box = landscape ? {x: 70, y: 120, w: 900, h: 675} : {x: 95, y: 130, w: 710, h: 850};
+      const ratio = Math.max(box.w / source.width, box.h / source.height);
+      const dw = source.width * ratio, dh = source.height * ratio;
+      ctx.save(); ctx.beginPath(); ctx.rect(box.x, box.y, box.w, box.h); ctx.clip();
+      ctx.drawImage(source, box.x + (box.w - dw) / 2, box.y + (box.h - dh) / 2, dw, dh); ctx.restore();
+      const grad = ctx.createLinearGradient(0, box.y + box.h - 220, 0, box.y + box.h);
+      grad.addColorStop(0, 'rgba(30,24,20,0)'); grad.addColorStop(1, 'rgba(30,24,20,.76)');
+      ctx.fillStyle = grad; ctx.fillRect(box.x, box.y + box.h - 220, box.w, 220);
+      ctx.fillStyle = '#fffaf0'; ctx.font = '38px serif'; ctx.textAlign = 'center';
+      wrapCanvasText(ctx, $('bookmarkOverlayQuote').textContent, box.x + box.w / 2, box.y + box.h - 56, box.w - 90, 46);
+      const siteUrl = 'https://aaa-pifa.github.io/phoenix-flower/';
+      const qrSize = landscape ? 250 : 230;
+      const qrX = landscape ? W - qrSize - 110 : W / 2 - qrSize / 2;
+      const qrY = landscape ? 190 : 1130;
+      try {
+        const qr = new Image(); qr.crossOrigin = 'anonymous';
+        qr.src = 'https://api.qrserver.com/v1/create-qr-code/?size=480x480&margin=8&data=' + encodeURIComponent(siteUrl);
+        await new Promise((resolve, reject) => { qr.onload = resolve; qr.onerror = reject; setTimeout(reject, 6000); });
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(qrX - 12, qrY - 12, qrSize + 24, qrSize + 24);
+        ctx.drawImage(qr, qrX, qrY, qrSize, qrSize);
+      } catch (_) { /* 二维码加载失败时下方网址兜底 */ }
+      ctx.fillStyle = '#97785d'; ctx.font = '27px sans-serif'; ctx.textAlign = 'center';
+      const infoX = landscape ? qrX + qrSize / 2 : W / 2;
+      ctx.fillText('入站序号 · No.' + u.member_no, infoX, qrY + qrSize + 58);
+      ctx.fillStyle = '#68513f'; ctx.font = '26px serif';
+      ctx.fillText('扫码回到凤凰花开的路口', infoX, qrY + qrSize + 102);
+      ctx.fillStyle = '#89735f'; ctx.font = '21px sans-serif';
+      ctx.fillText('aaa-pifa.github.io/phoenix-flower', infoX, qrY + qrSize + 140);
+      if (!landscape) {
+        ctx.fillStyle = '#68513f'; ctx.font = '27px serif';
+        wrapCanvasText(ctx, $('bookmarkFooterMessage').textContent, W / 2, 1060, 680, 40);
+      }
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+      if (!blob) throw new Error('无法生成图片');
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url;
+      a.download = '凤凰分享海报-No' + u.member_no + '.png'; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      $('bookmarkSaveNote').textContent = '分享海报已生成，扫码就能回到这里。';
+    } catch (err) {
+      $('bookmarkSaveNote').textContent = '海报生成失败，请检查网络后重试。';
+    } finally { btn.disabled = false; btn.textContent = '分享海报'; }
+  }
+
+  function initV3() {
+    $('chooserPhoto').addEventListener('click', () => {
+      closeOverlay('chooserOverlay');
+      if (chooserPos) openUpload({dest: 'map', x: chooserPos.x, y: chooserPos.y, place_id: null});
+    });
+    $('chooserNote').addEventListener('click', () => {
+      closeOverlay('chooserOverlay');
+      if (chooserPos) openAdd(chooserPos.x, chooserPos.y);
+    });
+    $('notifBtn').addEventListener('click', openNotifications);
+    $('notifReadAll').addEventListener('click', async () => {
+      try { await api('/api/notifications/read-all', {method: 'POST'}); setNotifBadge(0); openNotifications(); }
+      catch (err) { toast(err && err.message ? err.message : '操作失败'); }
+    });
+    $('layerBtn').addEventListener('click', () => applyMapLayer(mapLayerIndex + 1, true));
+    initMapLayer();
+    $('photoLikeBtn').addEventListener('click', togglePhotoLike);
+    $('photoFavBtn').addEventListener('click', () => currentPhoto && toggleFavorite('photo', currentPhoto, $('photoFavBtn')));
+    $('noteFavBtn').addEventListener('click', () => {
+      const note = notes.find(n => String(n.id) === String(currentReadId));
+      if (note) toggleFavorite('note', note, $('noteFavBtn'));
+    });
+    $('sharePosterBtn').addEventListener('click', saveSharePoster);
+    $('treeholeSubmit').addEventListener('click', submitTreehole);
+    $('treeholeInput').addEventListener('input', () => { $('treeholeCount').textContent = $('treeholeInput').value.length + ' / 2000'; });
+    $('tutorialNext').addEventListener('click', () => {
+      if (tutorialIndex >= TUTORIAL_STEPS.length - 1) closeTutorial();
+      else showTutorialStep(tutorialIndex + 1);
+    });
+    $('tutorialSkip').addEventListener('click', closeTutorial);
+    cohortOptions($('wallCohortSelect'));
+    cohortOptions($('treeCohortSelect'));
+    cohortOptions($('photoWallCohortSelect'));
+    $('wallSearchBtn').addEventListener('click', searchWall);
+    $('wallSearchInput').addEventListener('keydown', e => { if (e.key === 'Enter') searchWall(); });
+    $('wallCohortSelect').addEventListener('change', searchWall);
+    $('treeSearchBtn').addEventListener('click', () => {
+      if (!treePhotosAll) return;
+      const filtered = filterPhotosClient(treePhotosAll, $('treeSearchInput').value.trim(), $('treeCohortSelect').value);
+      renderTreePhotos(filtered);
+      if (!filtered.length) toast('树上没有符合的照片');
+    });
+    $('photoWallSearchBtn').addEventListener('click', () => {
+      if (!placePhotosAll) return;
+      const filtered = filterPhotosClient(placePhotosAll, $('photoWallSearchInput').value.trim(), $('photoWallCohortSelect').value);
+      renderPhotoGrid($('wallGrid'), filtered);
+      $('photoWallEmpty').hidden = filtered.length > 0;
+      if (!filtered.length) $('photoWallEmpty').textContent = '没有符合的照片，换个关键词试试。';
+    });
+    ['chooserOverlay', 'notifOverlay', 'meOverlay', 'leaderboardOverlay', 'treeholeOverlay', 'tutorialOverlay'].forEach(id =>
+      $(id).addEventListener('click', e => { if (e.target.id === id) closeOverlay(id); }));
+    initSloganRotation();
+    maybeShowTutorial();
+    refreshNotifBadge();
+    if (notifTimer) clearInterval(notifTimer);
+    notifTimer = setInterval(refreshNotifBadge, 60000);
+    window.addEventListener('phoenix:auth', () => refreshNotifBadge());
+    // 树洞信到期寄出：有人访问就顺手触发（后端限频）
+    try { api('/api/treehole/deliver-due', {method: 'POST'}).catch(() => {}); } catch (_) {}
+  }
+
+
   // ---- v2 wiring ----
   function initV2() {
     // taken-date selects: 2018..今年
@@ -2475,6 +3268,7 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
       if (via === 'login') setTimeout(maybeAskImport, 1200);
     });
 
+    initV3();
     loadSharedNotes();
     loadMapPhotos();
     // Session may have been restored before this listener registered.
