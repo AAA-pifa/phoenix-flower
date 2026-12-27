@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6efe5">
 <title>凤凰花开的路口</title>
+<link rel="preconnect" href="https://phoenix-flower-api.pages.dev" crossorigin>
+<link rel="preload" as="image" href="https://phoenix-flower-api.pages.dev/api/assets/intro-campus-v2.webp" fetchpriority="high">
 <style>
 :root{
   --ink:#40372f;--muted:#88796d;--paper:#fffaf2;--cream:#f6efe5;--line:rgba(76,58,43,.12);
@@ -104,10 +106,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 #phoenix-intro[hidden]{display:none}
 .intro-photos,.intro-shade{position:absolute;inset:0}
 .intro-photo{position:absolute;inset:0;opacity:0;background-position:center;background-size:cover;transform:scale(1.035);animation:intro-photo-cycle 8.4s ease-in-out 1 both}
-.intro-photo:nth-child(1){background-image:url('intro-campus.jpeg');animation-delay:0s}
-.intro-photo:nth-child(2){background-image:url('intro-sunset.jpeg');animation-delay:2.1s}
-.intro-photo:nth-child(3){background-image:url('intro-corridor.jpeg');animation-delay:4.2s}
-.intro-photo:nth-child(4){background-image:url('intro-fountain.jpeg');animation-delay:6.3s}
 @keyframes intro-photo-cycle{0%{opacity:0;transform:scale(1.035)}8%{opacity:1}23%{opacity:1;transform:scale(1)}31%{opacity:0}100%{opacity:0;transform:scale(1)}}
 .intro-shade{z-index:1;background:linear-gradient(180deg,rgba(13,23,19,.34),rgba(13,23,19,.34) 35%,rgba(13,23,19,.78)),linear-gradient(90deg,rgba(13,23,19,.22),transparent 70%)}
 .intro-content{position:relative;z-index:2;width:min(760px,100%);padding:calc(30px + env(safe-area-inset-top,0px)) 26px calc(28px + env(safe-area-inset-bottom,0px));text-align:center;display:flex;min-height:100%;flex-direction:column;align-items:center;justify-content:center}
@@ -130,7 +128,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 /* Iteration 3: quiet index, location fly-to, menu, and bookmark preview. */
 .top-actions{gap:6px}
 .icon-btn.menu-trigger{font-size:20px;font-weight:500}
-.intro-photo{animation:none;opacity:0;transition:opacity .65s ease;transform:scale(1.02)}
+.intro-photo{animation:none;opacity:0;transition:opacity .65s ease;transform:scale(1.02);background-color:#2a352e}
 .intro-photo.active{opacity:1;transform:scale(1)}
 .intro-next{border:1px solid rgba(245,239,228,.5);border-radius:999px;background:rgba(245,239,228,.12);color:#fffaf0;min-height:44px;padding:0 22px;font-size:13px;letter-spacing:.05em;backdrop-filter:blur(10px);margin-top:10px;transition:background .2s}
 .intro-next:active{background:rgba(245,239,228,.25)}
@@ -159,7 +157,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .bookmark-vertical.left{left:-18px}.bookmark-vertical.right{right:-18px}
 .bookmark-overlay-quote{position:absolute;left:0;right:0;bottom:0;padding:28px 7px 9px;background:linear-gradient(transparent,#201a15b8);color:#fffaf0;text-align:center;font-family:"Songti SC",STSong,serif;font-size:14px;line-height:1.6}
 .bookmark-number{text-align:center;font-size:10px;letter-spacing:.12em;color:#97785d;margin:11px 0 5px}
-.bookmark-footer{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;border-top:1px solid #e8dac8;padding-top:9px;font-size:10px;line-height:1.6;color:#89735f}
+.bookmark-qr{display:inline-flex;flex-direction:column;align-items:center;gap:2px}.bookmark-qr img{border-radius:6px;border:1px solid rgba(76,58,43,.15)}.bookmark-qr small{font-size:10px;color:#97785d}.bookmark-footer{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;border-top:1px solid #e8dac8;padding-top:9px;font-size:10px;line-height:1.6;color:#89735f}
 .bookmark-footer .footer-message{font-family:"Songti SC",STSong,serif;font-size:12px;color:#68513f;max-width:190px}
 .bookmark-controls{display:flex;gap:8px;margin-top:12px}
 .bookmark-controls button{flex:1}
@@ -271,6 +269,19 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
 .read-paper{position:relative;padding:20px 16px 14px;margin-top:14px}
 .read-paper .read-content{margin:8px 0 4px}
 .like-btn.liked{background:var(--terra-dark)}
+/* v5 编辑/精选/班级/懒加载 */
+.edit-box{margin-top:12px;border:1px dashed #d9c3a8;border-radius:14px;padding:12px;background:#fffdf8}
+.edit-box textarea{width:100%;border:1px solid #e5d9ca;border-radius:12px;background:#fff;color:var(--ink);padding:10px 12px;font-size:14px;line-height:1.6;resize:vertical;min-height:64px;outline:none;box-sizing:border-box}
+.edit-box .modal-actions{margin-top:10px}
+.edited-tag{color:#a38d7a;font-size:11px}
+.lazy-sentinel{grid-column:1/-1;text-align:center;color:var(--muted);font-size:12px;padding:14px 0}
+.photo-thumb img,.tree-photo img,.lb-thumb{background:#f1e5d4}
+.class-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.class-chip{border:1px solid #e9ddcf;border-radius:999px;background:#fffdf8;color:var(--ink);padding:8px 14px;font-size:13px;font-weight:650}
+.class-chip.sel{background:var(--terra);color:#fff;border-color:var(--terra)}
+.member-chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.member-chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font-size:12px;color:#5b4a3a}
+.featured-note{width:100%;text-align:left;margin-bottom:9px}
 /* photos */
 .photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
 .photo-thumb{border:0;padding:4px 4px 14px;background:#fffaf2;border:1px solid #e8dac8;border-radius:5px;box-shadow:0 4px 12px rgba(62,43,29,.1);position:relative}
@@ -351,6 +362,33 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
 .treehole-item{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px;margin-bottom:9px}
 .treehole-meta{font-size:12px;color:var(--muted);margin-top:6px;display:flex;justify-content:space-between;align-items:center}
 
+
+/* ===== 专注模式：放大找点时自动隐藏公告/标语/时间条/底部面板，只留右侧控制栏 ===== */
+.topbar,.welcome,.time-bar,.bottom-panel,#announcementBar{transition:opacity .35s ease,transform .35s ease,visibility .35s}
+body.map-focus .topbar,body.map-focus #announcementBar{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-110%)}
+body.map-focus .welcome,body.map-focus .time-bar{opacity:0;visibility:hidden;pointer-events:none;transform:translateX(-18px)}
+body.map-focus .bottom-panel{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(calc(100% + 28px))}
+body.map-focus .map-controls{opacity:1;visibility:visible;pointer-events:auto}
+/* ===== v4 内测版：面板可收起 / 标记恒定屏幕尺寸 / 地图骨架 ===== */
+.bottom-panel{transition:opacity .35s ease,transform .35s ease,visibility .35s}
+body.panel-collapsed .bottom-panel{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(calc(100% + 28px))}
+#panelCollapseBtn{border:0;background:#f0e7db;color:#59483b;border-radius:99px;padding:6px 11px;font-size:11px;font-weight:650;white-space:nowrap}
+#panelReopen{position:absolute;z-index:20;left:50%;bottom:calc(14px + var(--safe-b));transform:translate(-50%,16px);opacity:0;visibility:hidden;pointer-events:none;
+  border:1px solid rgba(255,255,255,.8);background:rgba(255,250,242,.96);color:var(--ink);border-radius:99px;padding:10px 18px;font-size:13px;font-weight:700;
+  box-shadow:0 8px 24px rgba(62,43,29,.2);transition:opacity .3s,transform .3s,visibility .3s}
+body.panel-collapsed #panelReopen{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}
+body.map-focus #panelReopen{opacity:0;visibility:hidden;pointer-events:none}
+.marker{transform:scale(var(--marker-k,1))}
+.marker:before{content:"";position:absolute;inset:-12px;border-radius:50%}
+.photo-marker:before{content:"";position:absolute;inset:-10px}
+#mapLoading{position:absolute;inset:0;z-index:2;display:grid;place-items:center;pointer-events:none;
+  background:linear-gradient(160deg,#e7dfd2,#ded2bf 55%,#e9e1d5);transition:opacity .5s ease,visibility .5s}
+#mapLoading.hide{opacity:0;visibility:hidden}
+#mapLoading .skel{text-align:center;color:#8a7765;font-size:13px;letter-spacing:.06em}
+#mapLoading .skel-flower{font-size:34px;display:block;margin-bottom:10px;animation:skelPulse 1.4s ease-in-out infinite}
+@keyframes skelPulse{0%,100%{opacity:.45;transform:scale(.96)}50%{opacity:1;transform:scale(1.05)}}
+.empty-guide{display:block;margin:14px auto 4px;border:0;border-radius:99px;background:var(--terra);color:#fff;padding:10px 20px;font-size:13px;font-weight:700}
+@media(max-width:699px){.panel-copy{display:none}.bottom-panel{padding:12px 13px}}
 </style>
 </head>
 <body>
@@ -382,9 +420,10 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
 
   <div id="map-viewport" aria-label="校园记忆地图，拖动探索，点击空白位置创建便签">
     <div id="map-layer">
-      <img id="map-img" src="IMG_4772.jpeg" alt="校园平面图" draggable="false">
+      <img id="map-img" fetchpriority="high" decoding="async" src="https://phoenix-flower-api.pages.dev/api/assets/map-cartoon-v2.webp" alt="校园平面图" draggable="false">
     </div>
     <div class="map-wash"></div>
+    <div id="mapLoading" aria-hidden="true"><div class="skel"><span class="skel-flower">🌺</span>正在展开校园地图…</div></div>
   </div>
 
   <header class="topbar">
@@ -426,13 +465,13 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
     <button id="zoomIn" aria-label="放大地图" title="放大">＋</button>
     <button id="zoomOut" aria-label="缩小地图" title="缩小">−</button>
     <button id="resetMap" class="reset" aria-label="重置地图视图" title="回到全图">全图</button>
-    <button id="layerBtn" class="reset" aria-label="切换地图图层" title="切换图层：卫星/线条/卡通">卫星</button>
+    <button id="layerBtn" class="reset" aria-label="切换地图图层" title="切换图层：卡通/卫星/线条">卡通</button>
   </div>
 
   <section class="bottom-panel">
     <div class="panel-top">
       <div class="panel-title">把故事留在这里</div>
-      <div class="count-pill"><span id="noteCount">0</span> 张便签</div>
+      <div style="display:flex;gap:7px;align-items:center"><div class="count-pill"><span id="noteCount">0</span> 张便签</div><button id="panelCollapseBtn" type="button" aria-label="收起底部面板，露出地图下半部">收起⌄</button></div>
     </div>
     <p class="panel-copy" id="panelCopy">拖动地图，找一个熟悉的角落。轻点地图空白处，就能留下一张大家都能看到的便签，或贴一张照片。</p>
     <div class="panel-actions">
@@ -446,6 +485,7 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
     </div>
     <div class="storage-warning" id="storageWarning" role="status"></div>
   </section>
+  <button id="panelReopen" type="button" aria-label="展开底部面板">✦ 把故事留在这里</button>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -490,8 +530,14 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
       <div class="read-actions" style="margin-top:14px">
         <button class="primary-btn like-btn" id="touchBtn">💛 点赞 <span id="touchCount">0</span></button>
         <button class="secondary-btn fav-btn" id="noteFavBtn">☆ 收藏</button>
+        <button class="secondary-btn" id="noteEditBtn" hidden>✎ 编辑</button>
         <button class="secondary-btn" id="deleteBtn" hidden>删除这张便签</button>
         <button class="secondary-btn" id="reportNoteBtn">举报</button>
+      </div>
+      <div class="edit-box" id="noteEditBox" hidden>
+        <label for="noteEditInput"><span>编辑便签</span><span id="noteEditCount">0 / 300</span></label>
+        <textarea id="noteEditInput" maxlength="300"></textarea>
+        <div class="modal-actions"><button class="secondary-btn" id="noteEditCancel" type="button">取消</button><button class="primary-btn" id="noteEditSave" type="button">保存修改</button></div>
       </div>
       <div class="menu-section-title">回复 <span id="replyCount"></span></div>
       <div id="replyList"><div class="list-note">正在加载回复…</div></div>
@@ -514,6 +560,13 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
         <li>尊重每一段记忆，也尊重每一个人。</li>
       </ul>
       <p class="panel-copy">便签、照片与回复会公开显示，作者只显示昵称、身份标签与序号，邮箱永不公开。看到不合适的内容可以举报，管理员会处理。</p>
+      <div class="menu-section-title">隐私说明</div>
+      <ul class="rules">
+        <li>邮箱只用于登录、验证与找回密码，永不公开显示。</li>
+        <li>身份、入学届、班级均为选填，可随时改回保密。</li>
+        <li>上传照片会自动压缩并去掉定位等 EXIF 信息。</li>
+        <li>自己发布的内容可随时删除；涉及你隐私的内容可举报或经反馈通道申请处理。</li>
+      </ul>
       <button class="primary-btn" id="closeRules" style="width:100%">我知道了</button>
     </div>
   </div>
@@ -614,7 +667,7 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
         <div class="bookmark-brand">凤凰花开的路口</div>
         <div class="bookmark-image-wrap"><img class="bookmark-image" id="bookmarkImage" src="intro-campus.jpeg" alt="校园记忆照片"><div class="bookmark-vertical left"><span>那</span><span>年</span><span>夏</span><span>天</span></div><div class="bookmark-vertical right"><span>终</span><span>会</span><span>再</span><span>见</span></div><div class="bookmark-overlay-quote" id="bookmarkOverlayQuote">我们曾在这里，认真地年轻过。</div></div>
         <div class="bookmark-number" id="bookmarkNumber">入站序号 · 登录后生成</div>
-        <div class="bookmark-footer"><span class="footer-message" id="bookmarkFooterMessage">愿你走过很远的路，仍记得来时的方向。</span><span>南宁四中<br>五象凤凰校区<br>EST. 2018</span></div>
+        <div class="bookmark-footer"><span class="footer-message" id="bookmarkFooterMessage">愿你走过很远的路，仍记得来时的方向。</span><span>南宁四中<br>五象凤凰校区<br>EST. 2018</span><span class="bookmark-qr"><img id="siteQrImg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAFoCAIAAAD1h/aCAAAHK0lEQVR4nO3dMXLkNhBAUcm1B3Lo1Cd36tA3GqcOVEV8bwsLct6Lp4YUl/sLAXrw+Xq9PgCK3371DQD3IxxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxAJhxA9mPlQ3/+8fs338Zx/vr7n8vPXD6WlS/5+assuryZlQud8xeN3MkKL/+XrDiATDiATDiATDiATDiATDiATDiATDiATDiATDiAbGnL+aVt+39HHLWJe8S9nv+KPXvbp57bvZ7/yGtpxQFkwgFkwgFkwgFkwgFkwgFkwgFkwgFkwgFkwgFkwgFkM7MqK543uDEyCrFtnuJeP/N/ryMULj3v5bfiADLhADLhADLhADLhADLhADLhADLhADLhADLhALJ9W86fZ+R4hD1fcjv3Oh7hDVlxAJlwAJlwAJlwAJlwAJlwAJlwAJlwAJlwAJlwAJlwAJlZlW901PEII0MxI7Y9FqMo38eKA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8iEA8j2zao8b3Bg23DHiD13e69nss3zXn4rDiATDiATDiATDiATDiATDiATDiATDiATDiATDiCb2XJuo/GXRs4BWLHyJQ87HmHFtqMn3vD9t+IAMuEAMuEAMuEAMuEAMuEAMuEAMuEAMuEAMuEAMuEAsqVZlef9uPuIc6Y/nmfklTvnS57HigPIhAPIhAPIhAPIhAPIhAPIhAPIhAPIhAPIhAPIhAPIlmZVRs6n2HbIxaWpEZLLG952gMiI5w1lnHOuylEXGvkSKw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4gEw4g+3y9Xj//Lefsm/44aev6yJ1s2yA/cqGpXfYPO3rinHdyhS3nwLcQDiATDiATDiATDiATDiATDiATDiATDiATDiATDiCbmVU5yrbt+pdGhjJud6E3dM5kjeMRgHMJB5AJB5AJB5AJB5AJB5AJB5AJB5AJB5AJB5D9WPnQvTZxX9r2W/Xb3Gvf+oqRbdF7zq9YudCUkRse+RIrDiATDiATDiATDiATDiATDiATDiATDiATDiATDiATDiBbOh5hz57/5/30/jmTHR+Pm9C514kQRz18xyMAv4ZwAJlwAJlwAJlwAJlwAJlwAJlwAJlwAJlwAJlwANnSuSp79vxvO+TiqNM0Ru72qKGYEfd65c4ZRdn2D2TFAWTCAWTCAWTCAWTCAWTCAWTCAWTCAWTCAWTCAWRLW87vdTzC5c0cdaFzdouP3Mk5m68/TvoH2nahlS8Zef+tOIBMOIBMOIBMOIBMOIBMOIBMOIBMOIBMOIBMOIBMOIDs8/V67bnStt+qfxiTNV+61wjJ81hxAJlwAJlwAJlwAJlwAJlwAJlwAJlwAJlwAJlwAJnjEU6/0LYfvH/eJu6R9/acZztl5LFYcQCZcACZcACZcACZcACZcACZcACZcACZcACZcACZcADZ0qzKnp32U1c55xyGe01/TI3wjFxo28DRvZzzV1txAJlwAJlwAJlwAJlwAJlwAJlwAJlwAJlwAJlwAJlwANnMuSoj7jUrsfI9247tuJd7zQqNXGjbUT4rRm7GigPIhAPIhAPIhAPIhAPIhAPIhAPIhAPIhAPIhAPIPl+v154rnbO3+qid4G94hMI5z3/qTrbtbT+HFQeQCQeQCQeQCQeQCQeQCQeQCQeQCQeQCQeQCQeQCQeQLc2qPGxwYNtv1W+723MGXo662+c55/lbcQCZcACZcACZcACZcACZcACZcACZcACZcACZcADZvuMRnmfbWQGX7nVqwciFtn3JiKNO2xh5LFYcQCYcQCYcQCYcQCYcQCYcQCYcQCYcQCYcQCYcQCYcQPZj5UNv+FP0I1MMR01/7LHtT95m24ED5/wjrrDiADLhADLhADLhADLhADLhADLhADLhADLhADLhADLhALKlWZVL99pmPzUr8bAJhZGhjG2THUedVPKGrDiATDiATDiATDiATDiATDiATDiATDiATDiATDiAbGbL+Yo33CP8vP3X9zrZ4NJRf869tvxbcQCZcACZcACZcACZcACZcACZcACZcACZcACZcACZcADZvlkVvnQ5XLAyWbDymZELjQx3jMxTbLvbo4aJ9vwjrnyJFQeQCQeQCQeQCQeQCQeQCQeQCQeQCQeQCQeQCQeQCQeQmVX5/+41/bHH1J+8Z4TnnOf2cdhQzCUrDiATDiATDiATDiATDiATDiATDiATDiATDiATDiD7fL1elx8a2f97jpGf599m291u26287dlue2+3DR+c81pacQCZcACZcACZcACZcACZcACZcACZcACZcACZcACZcADZzPEIR/3M/DZ7/uptZyysOOfAgXtd6Kj/ICOTNVYcQCYcQCYcQCYcQCYcQCYcQCYcQCYcQCYcQCYcQLZ0PALAf1lxAJlwAJlwAJlwAJlwAJlwAJlwAJlwAJlwAJlwAJlwANm/nrk5pKbdgdwAAAAASUVORK5CYII=" alt="扫码进入凤凰花开的路口" width="72" height="72"><small>扫码进站</small></span></div>
       </div></div>
       <div class="bookmark-controls"><button class="secondary-btn" id="shuffleBookmark">换一张书签</button><button class="primary-btn" id="saveBookmark">保存书签</button><button class="secondary-btn" id="sharePosterBtn">分享海报</button></div>
       <div class="footer-note" id="bookmarkSaveNote">可保存为 PNG 图片留念或分享。</div>
@@ -686,11 +739,18 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
       <div class="read-actions">
         <button class="primary-btn like-btn" id="photoLikeBtn">💛 点赞 0</button>
         <button class="secondary-btn fav-btn" id="photoFavBtn">☆ 收藏</button>
+        <button class="secondary-btn" id="photoEditBtn" hidden>✎ 编辑说明</button>
         <button class="secondary-btn" id="photoDeleteBtn" hidden>删除这张照片</button>
         <button class="secondary-btn" id="photoReportBtn">举报</button>
       </div>
+      <div class="edit-box" id="photoEditBox" hidden>
+        <label for="photoEditInput"><span>编辑照片说明</span><span id="photoEditCount">0 / 100</span></label>
+        <textarea id="photoEditInput" maxlength="100" placeholder="这张照片里，是哪一年、什么故事？（可清空）"></textarea>
+        <div class="modal-actions"><button class="secondary-btn" id="photoEditCancel" type="button">取消</button><button class="primary-btn" id="photoEditSave" type="button">保存修改</button></div>
+      </div>
       <div class="menu-section-title">留言</div>
       <div id="photoCommentList"><div class="list-note">正在加载留言…</div></div>
+      <div class="at-chip" id="photoReplyAtChip"><span id="photoReplyAtText"></span><button id="photoReplyAtCancel" type="button" aria-label="取消回复对象">×</button></div>
       <div class="composer">
         <textarea id="photoCommentInput" maxlength="300" placeholder="写一句留言…（登录后可留言）"></textarea>
         <button class="primary-btn" id="photoCommentSubmit" type="button">留言</button>
@@ -780,6 +840,42 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
     </div>
   </div>
 
+  <div class="overlay" id="featuredOverlay" role="dialog" aria-modal="true" aria-labelledby="featuredTitle">
+    <div class="modal">
+      <div class="modal-head"><div><div class="modal-kicker">WEEKLY PICKS</div><h3 id="featuredTitle">每周精选</h3></div><button class="close-btn" data-close="featuredOverlay" aria-label="关闭">×</button></div>
+      <p class="panel-copy">近 7 天最受欢迎的便签与照片，自动生成。</p>
+      <div id="featuredContent"><div class="list-note">正在加载…</div></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="classOverlay" role="dialog" aria-modal="true" aria-labelledby="classTitle">
+    <div class="modal">
+      <div class="modal-head"><div><div class="modal-kicker">OUR CLASS</div><h3 id="classTitle">班级专页</h3></div><button class="close-btn" data-close="classOverlay" aria-label="关闭">×</button></div>
+      <p class="panel-copy">选一个班级，看看同班同学留下的便签与照片。</p>
+      <div class="search-row">
+        <select id="classCohortSelect" aria-label="入学届"></select>
+        <select id="classNoSelect" aria-label="班级"></select>
+        <button id="classGoBtn" type="button">进班级</button>
+      </div>
+      <div class="class-chips" id="classChips"></div>
+      <div id="classContent"><div class="list-note">正在加载班级…</div></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="classmatesOverlay" role="dialog" aria-modal="true" aria-labelledby="classmatesTitle">
+    <div class="modal">
+      <div class="modal-head"><div><div class="modal-kicker">FIND CLASSMATES</div><h3 id="classmatesTitle">找同学</h3></div><button class="close-btn" data-close="classmatesOverlay" aria-label="关闭">×</button></div>
+      <p class="panel-copy">只显示填了届别或班级标签的同学，保密的不会出现。点开可以看他的公开便签与照片。</p>
+      <div class="search-row">
+        <select id="cmCohortSelect" aria-label="入学届"></select>
+        <select id="cmClassSelect" aria-label="班级"></select>
+        <button id="cmSearchBtn" type="button">筛选</button>
+      </div>
+      <div id="cmList"><div class="list-note">正在加载…</div></div>
+      <div id="cmProfile"></div>
+    </div>
+  </div>
+
   <div class="overlay" id="treeholeOverlay" role="dialog" aria-modal="true" aria-labelledby="treeholeTitle">
     <div class="modal">
       <div class="modal-head"><div><div class="modal-kicker">LETTER TO FUTURE ME</div><h3 id="treeholeTitle">树洞信</h3></div><button class="close-btn" data-close="treeholeOverlay" aria-label="关闭">×</button></div>
@@ -833,7 +929,7 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
       <button class="primary-btn" id="authSubmitBtn" type="submit" style="width:100%;margin-top:12px">登录</button>
     </form>
     <div class="modal-actions" id="authSwitchActions"><button class="auth-switch" id="switchToSignup" type="button">创建新账号</button><button class="auth-switch" id="switchToLogin" type="button" hidden>返回登录</button><button class="auth-switch" id="forgotPasswordBtn" type="button">忘记密码？</button></div>
-    <p class="auth-hint" id="authFootnote">注册后，系统会向你的邮箱发送验证邮件。请通过邮件中的链接完成验证，再回来登录。</p>
+    <p class="auth-hint" id="authFootnote">注册后，系统会向你的邮箱发送验证邮件；没收到请看垃圾邮件/广告邮件文件夹。通过邮件中的链接完成验证，再回来登录。</p>
   </div>
 </div>
 
@@ -965,7 +1061,7 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
     $('switchToSignup').hidden=next!=='login';
     $('switchToLogin').hidden=next!=='signup'&&next!=='forgot';
     $('forgotPasswordBtn').hidden=next!=='login';
-    $('authFootnote').textContent=isSignup?'请使用可正常收信的邮箱。注册后需要点击验证邮件中的链接，才能完成邮箱验证。':isForgot?'如果邮箱已注册且邮件服务正常，你会收到密码重置邮件。':isRecovery?'保存后即可使用新密码登录。':'如果你尚未注册，请先创建账号；若开启邮箱验证，需要先验证邮箱再登录。';
+    $('authFootnote').textContent=isSignup?'请使用可正常收信的邮箱。验证邮件可能被归入垃圾邮件/广告邮件文件夹，记得去那里找找；点击邮件中的链接完成验证后才能登录。':isForgot?'如果邮箱已注册且邮件服务正常，你会收到密码重置邮件。':isRecovery?'保存后即可使用新密码登录。':'如果你尚未注册，请先创建账号；若开启邮箱验证，需要先验证邮箱再登录。';
     $('authSubmitBtn').textContent=submitLabel();
     $('authPassword').value='';$('authConfirmPassword').value='';$('authNewPassword').value='';
     $('authEmail').setAttribute('autocomplete','email');
@@ -1026,7 +1122,7 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
       if(mode==='signup'){
         await api('/api/auth/signup',{method:'POST',body:JSON.stringify({email,password,...profile})});
         setMode('login');
-        message('验证邮件已请求发送，请先完成邮箱验证，再登录。','success');
+        message('验证邮件已发送，请查收邮箱（含垃圾邮件/广告邮件文件夹），点链接完成验证后再登录。','success');
       }else if(mode==='login'){
         const data=await api('/api/auth/login',{method:'POST',body:JSON.stringify({email,password})});
         setToken(data.token);renderAccount(data.user,'login');message('登录成功。','success');setTimeout(closeAuth,700);
@@ -1095,7 +1191,7 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
 (() => {
   'use strict';
   const MAP_WIDTH = 1500, MAP_HEIGHT = 2441;
-  const MIN_SCALE = 0.18, MAX_SCALE = 8, CLICK_THRESHOLD = 8;
+  const MIN_SCALE = 0.18, MAX_SCALE = 12, CLICK_THRESHOLD = 8;
   const STORAGE_KEY = 'phoenix_notes';
   const COLORS = ['pink','gold','sage','blue','peach','lilac'];
   const $ = id => document.getElementById(id);
@@ -1114,13 +1210,26 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
       {title:'还记得吗？', copy:'我们四中特有的「水族馆」。', caption:'愿每一段青春，都有地方安放。'}
     ];
     let sceneIndex = 0;
+    const INTRO_IMGS = ['intro-campus-v2.webp','intro-sunset-v2.webp','intro-corridor-v2.webp','intro-fountain-v2.webp']
+      .map(f => 'https://phoenix-flower-api.pages.dev/api/assets/' + f);
+    const introLoaded = INTRO_IMGS.map(() => false);
+    function loadIntroImg(i, retry) {
+      if (introLoaded[i]) return;
+      const im = new Image();
+      im.onload = () => { introLoaded[i] = true; introPhotos[i].style.backgroundImage = "url('" + INTRO_IMGS[i] + "')";
+        if (i === sceneIndex) introPhotos.forEach((p, j) => p.classList.toggle('active', j === i));
+        if (i + 1 < INTRO_IMGS.length) loadIntroImg(i + 1, 0); };
+      im.onerror = () => { if (!retry) setTimeout(() => loadIntroImg(i, 1), 800); };
+      im.src = INTRO_IMGS[i];
+    }
     function showScene(index) {
       sceneIndex = Math.max(0, Math.min(scenes.length - 1, index));
       const scene = scenes[sceneIndex];
       $('introTitle').textContent = scene.title;
       $('introCopy').innerHTML = scene.copy;
       $('introCaption').textContent = scene.caption;
-      introPhotos.forEach((photo, i) => photo.classList.toggle('active', i === sceneIndex));
+      loadIntroImg(sceneIndex, 0);
+      if (introLoaded[sceneIndex]) introPhotos.forEach((photo, i) => photo.classList.toggle('active', i === sceneIndex));
       $('introFinal').classList.toggle('show', sceneIndex === scenes.length - 1);
       $('introBrand').classList.toggle('show', sceneIndex === scenes.length - 1);
       $('introNext').hidden = sceneIndex === scenes.length - 1;
@@ -1146,7 +1255,7 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
   }
   const viewport = $('map-viewport'), layer = $('map-layer'), mapImg = $('map-img');
   const toastEl = $('toast'), warningEl = $('storageWarning');
-  let notes = [], localNotes = [], mapPhotos = [], scale = 1, tx = 0, ty = 0;
+  let notes = [], localNotes = [], mapPhotos = [], scale = 1, tx = 0, ty = 0, fitScale = 0, fitTx = 0, fitTy = 0;
   let pendingAddPos = null, currentReadId = null, pointers = new Map();
   let notesLoaded = false, pickPhotoMode = false;
   let timeFilter = {year:'', month:'', day:''};
@@ -1233,16 +1342,32 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
   }
   function applyTransform() {
     layer.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
-    layer.querySelectorAll('.marker').forEach(el => el.style.setProperty('--marker-scale', String(1 / scale)));
-    layer.querySelectorAll('.photo-marker').forEach(el => { const k = Math.max(.55, Math.min(1.6, 0.55 / scale)); el.style.transform = 'scale(' + k + ')'; });
+    // 标记保持恒定屏幕尺寸（全图约24px、放大后约40px），边缘也点得准。
+    const notePx = Math.max(24, Math.min(40, 18 + scale * 14));
+    layer.querySelectorAll('.marker').forEach(el => el.style.setProperty('--marker-k', String(notePx / 38 / scale)));
+    const photoPx = Math.max(27, Math.min(44, 20 + scale * 15));
+    layer.querySelectorAll('.photo-marker').forEach(el => { el.style.transform = 'scale(' + (photoPx / 46 / scale) + ')'; });
     if (typeof scheduleCluster === 'function') scheduleCluster();
+    // 专注模式更早触发：稍放大、或平移离开全图位置，就隐藏遮挡层露出地图下半部；回全图附近恢复。带迟滞防抖动。
+    if (fitScale > 0) {
+      const panOff = Math.hypot(tx - fitTx, ty - fitTy);
+      const vh = viewport.clientHeight || 600;
+      const inFocus = document.body.classList.contains('map-focus');
+      document.body.classList.toggle('map-focus', inFocus
+        ? (scale > fitScale * 1.01 || panOff > vh * 0.10)
+        : (scale > fitScale * 1.03 || panOff > vh * 0.16));
+    }
   }
   function clampTranslate() {
     const vw = viewport.clientWidth, vh = viewport.clientHeight;
     const sw = MAP_WIDTH * scale, sh = MAP_HEIGHT * scale;
-    // 保留至少一条可拖动边缘；当地图小于视口时保持居中。
-    tx = sw <= vw ? (vw - sw) / 2 : Math.min(0, Math.max(vw - sw, tx));
-    ty = sh <= vh ? (vh - sh) / 2 : Math.min(0, Math.max(vh - sh, ty));
+    // 允许过界平移（横向45%屏宽、纵向50%屏高）：地图任意位置（含下边缘）都能拖到屏幕中央点选，
+    // 不被底部面板挡住；但不让地图整张飞出屏幕。
+    const mx = vw * 0.45, my = vh * 0.5;
+    const loX = Math.min((vw - sw) / 2, vw - sw) - mx, hiX = Math.max((vw - sw) / 2, 0) + mx;
+    const loY = Math.min((vh - sh) / 2, vh - sh) - my, hiY = Math.max((vh - sh) / 2, 0) + my;
+    tx = Math.min(hiX, Math.max(loX, tx));
+    ty = Math.min(hiY, Math.max(loY, ty));
   }
   function fitMap() {
     const vw = viewport.clientWidth || window.innerWidth, vh = viewport.clientHeight || window.innerHeight;
@@ -1250,6 +1375,8 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
     scale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, scale));
     tx = (vw - MAP_WIDTH * scale) / 2;
     ty = (vh - MAP_HEIGHT * scale) / 2;
+    fitScale = scale; fitTx = tx; fitTy = ty;
+    document.body.classList.remove('map-focus');
     clampTranslate(); applyTransform();
   }
   function renderMarkers() {
@@ -1274,7 +1401,7 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
       el.style.left = (Number(photo.x) / 100 * MAP_WIDTH) + 'px';
       el.style.top = (Number(photo.y) / 100 * MAP_HEIGHT) + 'px';
       el.setAttribute('aria-label', '查看照片' + (photo.caption ? '：' + String(photo.caption).slice(0, 24) : ''));
-      const img = document.createElement('img'); img.alt = ''; img.loading = 'lazy'; img.src = photoUrl(photo);
+      const img = document.createElement('img'); img.alt = ''; lazySetSrc(img, photoUrl(photo));
       el.appendChild(img);
       el.addEventListener('click', event => { event.stopPropagation(); openPhoto(photo); });
       layer.appendChild(el);
@@ -1316,6 +1443,9 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
     updateFavButton($('noteFavBtn'), note.favorited_by_me);
     const u = currentUser();
     $('deleteBtn').hidden = !(note.is_mine || (u && u.is_admin));
+    $('noteEditBtn').hidden = !note.is_mine;
+    $('noteEditBox').hidden = true;
+    if (note.edited_at) $('readTime').textContent += ' · 已编辑';
     $('reportNoteBtn').hidden = !!note.is_mine;
     $('replyCount').textContent = note.reply_count ? '· ' + note.reply_count + ' 条' : '';
     openOverlay('readOverlay');
@@ -1422,8 +1552,7 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
     } else if (pointers.size === 2) {
       const pts = Array.from(pointers.values());
       const mid = midpoint(pts[0],pts[1]);
-      gesture = {type:'pinch', startDistance:Math.max(1,dist(pts[0],pts[1])), startScale:scale,
-        startMid:mid, startTx:tx, startTy:ty, moved:true};
+      gesture = {type:'pinch', lastDistance:Math.max(1,dist(pts[0],pts[1])), lastMid:mid, moved:true};
       moved = true;
       viewport.classList.add('is-dragging');
     }
@@ -1440,12 +1569,14 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
       }
     } else if (pointers.size >= 2 && gesture) {
       const pts = Array.from(pointers.values()).slice(0,2), mid = midpoint(pts[0],pts[1]);
-      const ratio = dist(pts[0],pts[1]) / gesture.startDistance;
-      const nextScale = Math.max(MIN_SCALE,Math.min(MAX_SCALE,gesture.startScale * ratio));
-      // 以起始双指中点对应的地图坐标为锚点，缩放时尽量保持内容跟手。
-      const anchorX = (gesture.startMid.x - gesture.startTx) / gesture.startScale;
-      const anchorY = (gesture.startMid.y - gesture.startTy) / gesture.startScale;
+      const d = Math.max(1, dist(pts[0],pts[1]));
+      const ratio = d / gesture.lastDistance;
+      const nextScale = Math.max(MIN_SCALE,Math.min(MAX_SCALE,scale * ratio));
+      // 增量锚定：以上一帧双指中点下的地图坐标为锚，触点在哪就放大哪，边缘也精准跟手。
+      const anchorX = (gesture.lastMid.x - tx) / scale;
+      const anchorY = (gesture.lastMid.y - ty) / scale;
       scale = nextScale; tx = mid.x - anchorX * scale; ty = mid.y - anchorY * scale;
+      gesture.lastDistance = d; gesture.lastMid = mid;
       clampTranslate(); applyTransform(); moved = true;
     }
   }
@@ -1482,8 +1613,15 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
   viewport.addEventListener('pointerup',endPointer);
   viewport.addEventListener('pointercancel',endPointer);
   viewport.addEventListener('lostpointercapture',endPointer);
-  $('zoomIn').addEventListener('click',()=>zoomAt(viewport.clientWidth/2,viewport.clientHeight/2,1.25));
-  $('zoomOut').addEventListener('click',()=>zoomAt(viewport.clientWidth/2,viewport.clientHeight/2,1/1.25));
+  $('zoomIn').addEventListener('click',()=>zoomAt(viewport.clientWidth/2,viewport.clientHeight*0.42,1.45));
+  $('zoomOut').addEventListener('click',()=>zoomAt(viewport.clientWidth/2,viewport.clientHeight*0.42,1/1.45));
+  viewport.addEventListener('wheel',e=>{
+    e.preventDefault();
+    const step = e.ctrlKey ? 0.01 : 0.0016; // 触控板捏合走 ctrlKey，滚轮走 deltaY
+    zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * step));
+  },{passive:false});
+  $('panelCollapseBtn').addEventListener('click',()=>document.body.classList.add('panel-collapsed'));
+  $('panelReopen').addEventListener('click',()=>document.body.classList.remove('panel-collapsed'));
   function zoomAt(px,py,factor){
     const next = Math.max(MIN_SCALE,Math.min(MAX_SCALE,scale*factor));
     const ax=(px-tx)/scale, ay=(py-ty)/scale;
@@ -1510,7 +1648,7 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
   $('importBtn').addEventListener('click',()=>$('importFile').click());
   $('importFile').addEventListener('change',e=>importBackup(e.target.files && e.target.files[0]));
   ['addOverlay','readOverlay','rulesOverlay','backupOverlay','wallOverlay','treeOverlay','uploadOverlay','photoOverlay','timelineOverlay','feedbackOverlay','importOverlay'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target.id===id)closeOverlay(id)}));
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAdd();closeRead();['rulesOverlay','backupOverlay','menuOverlay','timeOverlay','placeOverlay','photoWallOverlay','featureOverlay','bookmarkOverlay','wallOverlay','treeOverlay','uploadOverlay','photoOverlay','timelineOverlay','profileOverlay','feedbackOverlay','importOverlay','chooserOverlay','notifOverlay','meOverlay','leaderboardOverlay','treeholeOverlay','tutorialOverlay'].forEach(closeOverlay)}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAdd();closeRead();['rulesOverlay','backupOverlay','menuOverlay','timeOverlay','placeOverlay','photoWallOverlay','featureOverlay','bookmarkOverlay','wallOverlay','treeOverlay','uploadOverlay','photoOverlay','timelineOverlay','profileOverlay','feedbackOverlay','importOverlay','chooserOverlay','notifOverlay','meOverlay','leaderboardOverlay','treeholeOverlay','tutorialOverlay','featuredOverlay','classOverlay','classmatesOverlay'].forEach(closeOverlay)}});
   window.addEventListener('resize',()=>{clampTranslate();applyTransform()});
   if ('ResizeObserver' in window) new ResizeObserver(()=>{clampTranslate();applyTransform()}).observe(viewport);
 
@@ -1546,6 +1684,9 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
       ['sprout','照片树','挂在树上的校园照片','tree'],
       ['bookmark','我的纪念书签','入站序号与专属书签，可保存图片','bookmark'],
       ['heart','照片排行榜','点赞最高的照片都在这里','leaderboard'],
+      ['heart','每周精选','近7天最受欢迎的便签与照片','featured'],
+      ['bookmark','班级专页','按届别班级看同班同学的回忆','classPage'],
+      ['heart','找同学','按届别班级找填了标签的同学','classmates'],
       ['heart','我的主页','我的便签、照片与收藏','me']
     ],
     menuBuild:[
@@ -1555,7 +1696,7 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
     ],
     menuCare:[
       ['message-circle','反馈通道','提交建议、感谢或问题，并查看回复','feedback'],
-      ['shield-check','隐私与删除申请','纠错、隐私处理或删除内容','privacy']
+      ['shield-check','社区规则与隐私','发帖规范、隐私说明与删除申请','rules']
     ]
   };
   function renderMenu() {
@@ -1582,8 +1723,12 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
     closeOverlay('menuOverlay');
     if (action==='bookmark') { openBookmark(); return; }
     if (action==='leaderboard') { openLeaderboard(); return; }
+    if (action==='featured') { openFeatured(); return; }
+    if (action==='classPage') { openClassPage(); return; }
+    if (action==='classmates') { openClassmates(); return; }
     if (action==='me') { openMe(); return; }
     if (action==='treehole') { openTreehole(); return; }
+    if (action==='rules') { openOverlay('rulesOverlay'); return; }
     if (action==='tutorial') { openTutorial(); return; }
     if (action==='wall') { openWall(); return; }
     if (action==='tree') { openTree(); return; }
@@ -1892,8 +2037,14 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
     const list = wallList || notes;
     if (!list.length) {
       const empty = document.createElement('div'); empty.className = 'list-note';
-      empty.textContent = (wallList ? '没有找到符合的便签，换个关键词试试。' : notesLoaded ? '便签墙还空着。去地图上留下第一张吧。' : '正在加载便签…');
+      empty.textContent = (wallList ? '没有找到符合的便签，换个关键词试试。' : notesLoaded ? '便签墙还空着。来留下第一张吧，点地图任意位置就能贴。' : '正在加载便签…');
       grid.appendChild(empty);
+      if (!wallList && notesLoaded) {
+        const cta = document.createElement('button'); cta.type = 'button'; cta.className = 'empty-guide';
+        cta.textContent = '✦ 去地图贴第一张便签';
+        cta.addEventListener('click', () => { closeOverlay('wallOverlay'); toast('轻点地图任意位置，就能留下便签'); });
+        grid.appendChild(cta);
+      }
       $('wallMoreBtn').hidden = true;
       return;
     }
@@ -1919,7 +2070,7 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
   function updateReplyAtChip() {
     const chip = $('replyAtChip');
     chip.classList.toggle('show', !!replyToUser);
-    if (replyToUser) $('replyAtText').textContent = '回复 @' + replyToUser.nickname;
+    if (replyToUser) $('replyAtText').textContent = '回复 ' + replyToUser.nickname;
   }
   async function loadReplies(noteId) {
     const list = $('replyList');
@@ -1959,7 +2110,7 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
       const body = document.createElement('div'); body.className = 'reply-body';
       if (reply.reply_to && reply.reply_to.nickname) {
         const at = document.createElement('span'); at.className = 'reply-at';
-        at.textContent = '@' + reply.reply_to.nickname + ' ';
+        at.textContent = ((reply.author && reply.author.nickname) || '同学') + ' 回复 ' + reply.reply_to.nickname + '：';
         body.appendChild(at);
       }
       body.appendChild(document.createTextNode(reply.content || ''));
@@ -2044,10 +2195,24 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
     }
     renderMarkers();
   }
+  const lazyImgObserver = ('IntersectionObserver' in window) ? new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        const img = en.target;
+        if (img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; }
+        lazyImgObserver.unobserve(img);
+      }
+    });
+  }, {rootMargin: '320px 0px'}) : null;
+  function lazySetSrc(img, url) {
+    img.loading = 'lazy'; img.decoding = 'async';
+    if (lazyImgObserver) { img.dataset.src = url; lazyImgObserver.observe(img); }
+    else img.src = url;
+  }
   function makePhotoThumb(photo, className) {
     const btn = document.createElement('button');
     btn.type = 'button'; btn.className = className;
-    const img = document.createElement('img'); img.alt = photo.caption || '校园照片'; img.loading = 'lazy'; img.src = photoUrl(photo);
+    const img = document.createElement('img'); img.alt = photo.caption || '校园照片'; lazySetSrc(img, photoUrl(photo));
     const label = document.createElement('span'); label.textContent = takenLabel(photo);
     btn.append(img, label);
     btn.addEventListener('click', () => openPhoto(photo));
@@ -2055,7 +2220,25 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
   }
   function renderPhotoGrid(container, photos) {
     container.replaceChildren();
-    photos.forEach(photo => container.appendChild(makePhotoThumb(photo, 'photo-thumb')));
+    // 滚动懒加载：先渲染一批，哨兵进入视口再续渲染，照片再多也不卡
+    const BATCH = 24;
+    let shown = 0;
+    const sentinel = document.createElement('div');
+    sentinel.className = 'lazy-sentinel';
+    const renderBatch = () => {
+      const next = photos.slice(shown, shown + BATCH);
+      next.forEach(photo => container.insertBefore(makePhotoThumb(photo, 'photo-thumb'), sentinel));
+      shown += next.length;
+      if (shown >= photos.length) { sentinel.remove(); if (io) io.disconnect(); }
+      else sentinel.textContent = '继续下滑加载更多（' + shown + ' / ' + photos.length + '）';
+    };
+    container.appendChild(sentinel);
+    const io = ('IntersectionObserver' in window) ? new IntersectionObserver(entries => {
+      if (entries.some(en => en.isIntersecting)) renderBatch();
+    }, {rootMargin: '420px 0px'}) : null;
+    renderBatch();
+    if (io && shown < photos.length) io.observe(sentinel);
+    else if (shown < photos.length) { while (shown < photos.length) renderBatch(); }
   }
   async function openTree() {
     openOverlay('treeOverlay');
@@ -2080,14 +2263,36 @@ body.has-announcement .welcome{top:calc(142px + var(--announcement-height,0px))}
       const empty = document.createElement('div'); empty.className = 'tree-empty';
       empty.textContent = treePhotosAll && treePhotosAll.length ? '没有符合的照片，换个关键词试试。' : '树上还没有照片。挂上第一张吧，像系上第一根红绳。';
       wrap.appendChild(empty);
+      if (!(treePhotosAll && treePhotosAll.length)) {
+        const cta = document.createElement('button'); cta.type = 'button'; cta.className = 'empty-guide';
+        cta.textContent = '🌳 挂第一张照片';
+        cta.addEventListener('click', () => openUpload({dest:'tree'}));
+        wrap.appendChild(cta);
+      }
       return;
     }
-    photos.forEach(photo => {
-      const thumb = makePhotoThumb(photo, 'tree-photo');
-      const seed = String(photo.id).split('').reduce((a, c) => a + c.charCodeAt(0), 0);
-      thumb.style.transform = 'rotate(' + ((seed % 7) - 3) + 'deg)';
-      wrap.appendChild(thumb);
-    });
+    const BATCH = 30;
+    let shown = 0;
+    const sentinel = document.createElement('div');
+    sentinel.className = 'lazy-sentinel'; sentinel.style.flexBasis = '100%';
+    const renderBatch = () => {
+      photos.slice(shown, shown + BATCH).forEach(photo => {
+        const thumb = makePhotoThumb(photo, 'tree-photo');
+        const seed = String(photo.id).split('').reduce((a, c) => a + c.charCodeAt(0), 0);
+        thumb.style.transform = 'rotate(' + ((seed % 7) - 3) + 'deg)';
+        wrap.insertBefore(thumb, sentinel);
+      });
+      shown = Math.min(photos.length, shown + BATCH);
+      if (shown >= photos.length) { sentinel.remove(); if (io) io.disconnect(); }
+      else sentinel.textContent = '继续下滑挂出更多（' + shown + ' / ' + photos.length + '）';
+    };
+    wrap.appendChild(sentinel);
+    const io = ('IntersectionObserver' in window) ? new IntersectionObserver(entries => {
+      if (entries.some(en => en.isIntersecting)) renderBatch();
+    }, {rootMargin: '420px 0px'}) : null;
+    renderBatch();
+    if (io && shown < photos.length) io.observe(sentinel);
+    else if (shown < photos.length) { while (shown < photos.length) renderBatch(); }
   }
 async function loadPlacePhotos() {
     const place = CAMPUS_PLACES.find(p => p.id === currentPlaceId);
@@ -2123,10 +2328,12 @@ async function loadPlacePhotos() {
     $('photoCaptionText').hidden = !photo.caption;
     const u = currentUser();
     $('photoDeleteBtn').hidden = !(photo.is_mine || (u && u.is_admin));
+    $('photoEditBtn').hidden = !photo.is_mine;
+    $('photoEditBox').hidden = true;
     $('photoReportBtn').hidden = !!photo.is_mine;
     updatePhotoLikeButton(photo);
     updateFavButton($('photoFavBtn'), photo.favorited_by_me);
-    $('photoCommentInput').value = '';
+    $('photoCommentInput').value = ''; photoReplyToUser = null; updatePhotoReplyAtChip();
     openOverlay('photoOverlay');
     loadPhotoComments(photo.id);
   }
@@ -2152,8 +2359,22 @@ async function loadPlacePhotos() {
         const author = document.createElement('span'); author.className = 'author'; renderAuthorInto(author, comment.author);
         const time = document.createElement('span'); time.className = 'reply-time'; time.textContent = formatTime(comment.created_at);
         head.append(author, time);
-        const body = document.createElement('div'); body.className = 'reply-body'; body.textContent = comment.content || '';
+        const body = document.createElement('div'); body.className = 'reply-body';
+        if (comment.reply_to && comment.reply_to.nickname) {
+          const at = document.createElement('span'); at.className = 'reply-at';
+          at.textContent = ((comment.author && comment.author.nickname) || '同学') + ' 回复 ' + comment.reply_to.nickname + '：';
+          body.appendChild(at);
+        }
+        body.appendChild(document.createTextNode(comment.content || ''));
         const tools = document.createElement('div'); tools.className = 'reply-tools';
+        const replyBtn = document.createElement('button'); replyBtn.type = 'button'; replyBtn.className = 'mini-btn'; replyBtn.textContent = '回复';
+        replyBtn.addEventListener('click', () => {
+          if (!requireLogin('回复')) return;
+          photoReplyToUser = {id: comment.author && comment.author.id, nickname: (comment.author && comment.author.nickname) || '同学'};
+          updatePhotoReplyAtChip();
+          $('photoCommentInput').focus({preventScroll:true});
+        });
+        tools.appendChild(replyBtn);
         const u = currentUser();
         if (comment.is_mine || (u && u.is_admin)) {
           const del = document.createElement('button'); del.type = 'button'; del.className = 'mini-btn danger'; del.textContent = '删除';
@@ -2187,8 +2408,8 @@ async function loadPlacePhotos() {
     if (!requireLogin('留言')) return;
     const btn = $('photoCommentSubmit'); btn.disabled = true;
     try {
-      await api('/api/photos/' + encodeURIComponent(currentPhoto.id) + '/comments', {method:'POST', body: JSON.stringify({content})});
-      $('photoCommentInput').value = '';
+      await api('/api/photos/' + encodeURIComponent(currentPhoto.id) + '/comments', {method:'POST', body: JSON.stringify({content, reply_to_user_id: photoReplyToUser ? photoReplyToUser.id : undefined})});
+      $('photoCommentInput').value = ''; photoReplyToUser = null; updatePhotoReplyAtChip();
       toast('留言已留下');
       loadPhotoComments(currentPhoto.id);
     } catch (err) { toast(err && err.message ? err.message : '留言失败，请稍后重试'); }
@@ -2721,7 +2942,7 @@ async function loadPlacePhotos() {
       wrap.replaceChildren();
       if (!photos.length) {
         const empty = document.createElement('div'); empty.className = 'list-note';
-        empty.textContent = '还没有照片上榜。上传照片、给喜欢的照片点赞，这里就会热闹起来。';
+        empty.textContent = '还没有照片上榜。上传第一张照片、给喜欢的照片点赞，这里就会热闹起来。';
         wrap.appendChild(empty);
         return;
       }
@@ -2821,11 +3042,8 @@ async function loadPlacePhotos() {
           const e = document.createElement('div'); e.className = 'list-note'; e.textContent = emptyText; wrap.appendChild(e); return;
         }
         const grid = document.createElement('div'); grid.className = 'photo-grid';
-        list.forEach(photo => {
-          const thumb = makePhotoThumb(photo, 'photo-thumb');
-          thumb.addEventListener('click', () => closeOverlay('meOverlay'), {once: true});
-          grid.appendChild(thumb);
-        });
+        grid.addEventListener('click', () => closeOverlay('meOverlay'), {once: true});
+        renderPhotoGrid(grid, list);
         wrap.appendChild(grid);
       };
       section('我的便签');
@@ -2989,27 +3207,48 @@ async function loadPlacePhotos() {
 
   // ---- 地图图层切换 ----
   const MAP_LAYERS = [
+    ['cartoon', '卡通版', '/api/assets/map-cartoon-v2.webp'],
     ['satellite', '卫星图', 'IMG_4772.jpeg'],
-    ['line', '线条版', '/api/assets/map-line.jpg'],
-    ['cartoon', '卡通版', '/api/assets/map-cartoon.jpg'],
+    ['line', '线条版', '/api/assets/map-line-v2.webp'],
   ];
   let mapLayerIndex = 0;
   function applyMapLayer(idx, announce) {
     mapLayerIndex = ((idx % MAP_LAYERS.length) + MAP_LAYERS.length) % MAP_LAYERS.length;
     const [key, label, src] = MAP_LAYERS[mapLayerIndex];
     const base = window.PhoenixAuth ? window.PhoenixAuth.apiBase : '';
-    mapImg.src = src.startsWith('/api/') ? base + src : src;
+    const target = src.startsWith('/api/') ? base + src : src;
     const btn = $('layerBtn');
     if (btn) btn.textContent = label.slice(0, 2);
-    try { localStorage.setItem('phoenix_map_layer', key); } catch (_) {}
-    if (announce) toast('已切换到' + label + '地图');
+    try { localStorage.setItem('phoenix_map_layer_v2', key); } catch (_) {}
+    mapImg.onerror = () => {
+      if (key !== 'cartoon') { toast(label + '地图加载失败，已切回卡通版'); applyMapLayer(0, false); }
+      else { mapImg.onerror = null; mapImg.src = 'IMG_4772.jpeg'; if (btn) btn.textContent = '卫星'; }
+    };
+    if (mapImg.src.endsWith(src)) {
+      const loading = $('mapLoading');
+      if (loading) { if (mapImg.complete && mapImg.naturalWidth) loading.classList.add('hide');
+        else mapImg.addEventListener('load', () => loading.classList.add('hide'), {once:true}); }
+      if (announce) toast('已切换到' + label + '地图');
+      return;
+    }
+    if (announce) toast('正在加载' + label + '地图…');
+    const loading = $('mapLoading'); if (loading) loading.classList.remove('hide');
+    mapImg.onload = () => { if (loading) loading.classList.add('hide'); if (announce) toast('已切换到' + label + '地图'); };
+    mapImg.src = target;
   }
   function initMapLayer() {
+    // 默认卡通版（最清晰）；换过图层的人记住自己的选择。v2 键让所有人先回到卡通默认一次。
     let saved = '';
-    try { saved = localStorage.getItem('phoenix_map_layer') || ''; } catch (_) {}
+    try { saved = localStorage.getItem('phoenix_map_layer_v2') || ''; } catch (_) {}
     const idx = MAP_LAYERS.findIndex(l => l[0] === saved);
-    if (idx > 0) applyMapLayer(idx, false);
-    else { const btn = $('layerBtn'); if (btn) btn.textContent = '卫星'; }
+    applyMapLayer(idx >= 0 ? idx : 0, false);
+    // 空闲时预加载另外两张图层，切换时秒开；骨架屏在首图加载完后淡出。
+    const preloadLayers = () => {
+      const base = window.PhoenixAuth ? window.PhoenixAuth.apiBase : '';
+      MAP_LAYERS.forEach(([key, , src], i) => { if (i === mapLayerIndex) return; const im = new Image(); im.decoding='async'; im.src = src.startsWith('/api/') ? base + src : src; });
+    };
+    const schedulePreload = () => { if ('requestIdleCallback' in window) requestIdleCallback(preloadLayers, {timeout: 8000}); else setTimeout(preloadLayers, 6000); };
+    if (document.readyState === 'complete') setTimeout(schedulePreload, 3000); else window.addEventListener('load', () => setTimeout(schedulePreload, 3000), {once:true});
   }
 
   // ---- 搜索与届别筛选 ----
@@ -3073,13 +3312,10 @@ async function loadPlacePhotos() {
       const qrSize = landscape ? 250 : 230;
       const qrX = landscape ? W - qrSize - 110 : W / 2 - qrSize / 2;
       const qrY = landscape ? 190 : 1130;
-      try {
-        const qr = new Image(); qr.crossOrigin = 'anonymous';
-        qr.src = 'https://api.qrserver.com/v1/create-qr-code/?size=480x480&margin=8&data=' + encodeURIComponent(siteUrl);
-        await new Promise((resolve, reject) => { qr.onload = resolve; qr.onerror = reject; setTimeout(reject, 6000); });
-        ctx.fillStyle = '#ffffff'; ctx.fillRect(qrX - 12, qrY - 12, qrSize + 24, qrSize + 24);
-        ctx.drawImage(qr, qrX, qrY, qrSize, qrSize);
-      } catch (_) { /* 二维码加载失败时下方网址兜底 */ }
+      const qr = new Image(); qr.src = $('siteQrImg').src;
+      await new Promise(resolve => { if (qr.complete && qr.naturalWidth) resolve(); else { qr.onload = resolve; qr.onerror = resolve; } });
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(qrX - 12, qrY - 12, qrSize + 24, qrSize + 24);
+      if (qr.naturalWidth) ctx.drawImage(qr, qrX, qrY, qrSize, qrSize);
       ctx.fillStyle = '#97785d'; ctx.font = '27px sans-serif'; ctx.textAlign = 'center';
       const infoX = landscape ? qrX + qrSize / 2 : W / 2;
       ctx.fillText('入站序号 · No.' + u.member_no, infoX, qrY + qrSize + 58);
@@ -3103,7 +3339,319 @@ async function loadPlacePhotos() {
     } finally { btn.disabled = false; btn.textContent = '分享海报'; }
   }
 
+
+  // ---- v5 编辑 / 每周精选 / 班级专页 ----
+  function noteCardButton(note, onOpen) {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'wall-card featured-note paper-' + (COLORS.includes(note.color) ? note.color : 'pink') + ' style-' + (note.style || 'plain');
+    const body = document.createElement('span'); body.className = 'wc-body'; body.textContent = note.content;
+    const meta = document.createElement('span'); meta.className = 'wc-meta';
+    const author = document.createElement('span'); renderAuthorInto(author, note.author);
+    const stats = document.createElement('span');
+    stats.textContent = '💛 ' + (note.like_count || 0) + ' · 回复 ' + (note.reply_count || 0);
+    meta.append(author, stats);
+    card.append(body, meta);
+    card.addEventListener('click', onOpen);
+    return card;
+  }
+  function openNoteFromList(note, overlayId) {
+    if (overlayId) closeOverlay(overlayId);
+    if (!notes.find(n => String(n.id) === String(note.id))) notes = [note, ...notes];
+    else notes = notes.map(n => String(n.id) === String(note.id) ? note : n);
+    openRead(note.id);
+  }
+  async function openFeatured() {
+    openOverlay('featuredOverlay');
+    const wrap = $('featuredContent');
+    wrap.replaceChildren();
+    const loading = document.createElement('div'); loading.className = 'list-note'; loading.textContent = '正在加载…';
+    wrap.appendChild(loading);
+    try {
+      const data = await api('/api/featured');
+      wrap.replaceChildren();
+      if (data.enabled === false) {
+        const e = document.createElement('div'); e.className = 'list-note';
+        e.textContent = '每周精选暂时关闭，敬请期待。'; wrap.appendChild(e); return;
+      }
+      const sec = (title) => {
+        const t = document.createElement('div'); t.className = 'menu-section-title'; t.textContent = title;
+        wrap.appendChild(t);
+      };
+      sec('✉️ 本周便签');
+      if (!(data.notes || []).length) {
+        const e = document.createElement('div'); e.className = 'list-note';
+        e.textContent = '还没有便签上榜。留下第一张，这里就会开始精选。'; wrap.appendChild(e);
+      }
+      (data.notes || []).forEach(note => wrap.appendChild(noteCardButton(note, () => openNoteFromList(note, 'featuredOverlay'))));
+      sec('📷 本周照片');
+      if (!(data.photos || []).length) {
+        const e = document.createElement('div'); e.className = 'list-note';
+        e.textContent = '还没有照片上榜。上传照片、给喜欢的照片点赞，这里就会热闹起来。'; wrap.appendChild(e);
+      } else {
+        const grid = document.createElement('div'); grid.className = 'photo-grid';
+        grid.addEventListener('click', () => closeOverlay('featuredOverlay'), {once: true});
+        renderPhotoGrid(grid, data.photos);
+        wrap.appendChild(grid);
+      }
+    } catch (err) {
+      wrap.replaceChildren();
+      const fail = document.createElement('div'); fail.className = 'list-note';
+      fail.textContent = err && err.message ? err.message : '精选加载失败';
+      wrap.appendChild(fail);
+    }
+  }
+  let classPageInit = false;
+  async function openClassPage(cohort, classNo) {
+    openOverlay('classOverlay');
+    if (!classPageInit) {
+      classPageInit = true;
+      const cSel = $('classCohortSelect'); cSel.replaceChildren();
+      const now = new Date().getFullYear();
+      for (let y = now; y >= 2018; y--) {
+        const o = document.createElement('option'); o.value = String(y);
+        o.textContent = String(y).slice(2) + ' 届（' + y + ' 入学）'; cSel.appendChild(o);
+      }
+      const nSel = $('classNoSelect'); nSel.replaceChildren();
+      for (let c = 1; c <= 30; c++) {
+        const o = document.createElement('option'); o.value = String(c); o.textContent = c + ' 班'; nSel.appendChild(o);
+      }
+      const u = currentUser();
+      if (u && u.cohort) cSel.value = String(u.cohort);
+      if (u && u.class_no) nSel.value = String(u.class_no);
+    }
+    if (cohort) $('classCohortSelect').value = String(cohort);
+    if (classNo) $('classNoSelect').value = String(classNo);
+    // 已有同学的班级快捷入口
+    try {
+      const data = await api('/api/classes');
+      const chips = $('classChips'); chips.replaceChildren();
+      (data.classes || []).slice(0, 24).forEach(cls => {
+        const chip = document.createElement('button'); chip.type = 'button'; chip.className = 'class-chip';
+        chip.textContent = String(cls.cohort).slice(2) + '届' + cls.class_no + '班 · ' + cls.members + '人';
+        if (String(cls.cohort) === $('classCohortSelect').value && String(cls.class_no) === $('classNoSelect').value) chip.classList.add('sel');
+        chip.addEventListener('click', () => openClassPage(cls.cohort, cls.class_no));
+        chips.appendChild(chip);
+      });
+    } catch (_) {}
+    loadClassContent();
+  }
+  async function loadClassContent() {
+    const cohort = $('classCohortSelect').value, classNo = $('classNoSelect').value;
+    const wrap = $('classContent');
+    wrap.replaceChildren();
+    const loading = document.createElement('div'); loading.className = 'list-note'; loading.textContent = '正在加载…';
+    wrap.appendChild(loading);
+    try {
+      const data = await api('/api/class?cohort=' + encodeURIComponent(cohort) + '&class_no=' + encodeURIComponent(classNo));
+      wrap.replaceChildren();
+      $('classTitle').textContent = data.label + '专页';
+      const head = document.createElement('p'); head.className = 'panel-copy';
+      head.textContent = data.counts.members + ' 位同学已入站 · ' + data.counts.notes + ' 张便签 · ' + data.counts.photos + ' 张照片';
+      wrap.appendChild(head);
+      if (data.members.length) {
+        const chips = document.createElement('div'); chips.className = 'member-chips';
+        data.members.forEach(m => {
+          const chip = document.createElement('span'); chip.className = 'member-chip';
+          chip.textContent = m.nickname + (m.member_no ? ' · No.' + m.member_no : '');
+          chips.appendChild(chip);
+        });
+        wrap.appendChild(chips);
+      } else {
+        const e = document.createElement('div'); e.className = 'list-note';
+        e.textContent = '这个班还没有同学入站。把网站分享给同班同学，一起把这里填满吧。';
+        wrap.appendChild(e);
+      }
+      const sec = (title) => {
+        const t = document.createElement('div'); t.className = 'menu-section-title'; t.textContent = title;
+        wrap.appendChild(t);
+      };
+      sec('✉️ 班级便签');
+      if (!data.notes.length) {
+        const e = document.createElement('div'); e.className = 'list-note'; e.textContent = '还没有便签。'; wrap.appendChild(e);
+      }
+      data.notes.forEach(note => wrap.appendChild(noteCardButton(note, () => openNoteFromList(note, 'classOverlay'))));
+      sec('📷 班级照片');
+      if (!data.photos.length) {
+        const e = document.createElement('div'); e.className = 'list-note'; e.textContent = '还没有照片。'; wrap.appendChild(e);
+      } else {
+        const grid = document.createElement('div'); grid.className = 'photo-grid';
+        grid.addEventListener('click', () => closeOverlay('classOverlay'), {once: true});
+        renderPhotoGrid(grid, data.photos);
+        wrap.appendChild(grid);
+      }
+    } catch (err) {
+      wrap.replaceChildren();
+      const fail = document.createElement('div'); fail.className = 'list-note';
+      fail.textContent = err && err.message ? err.message : '班级专页加载失败';
+      wrap.appendChild(fail);
+    }
+  }
+
+  let photoReplyToUser = null;
+  function updatePhotoReplyAtChip() {
+    const chip = $('photoReplyAtChip'); if (!chip) return;
+    chip.classList.toggle('show', !!photoReplyToUser);
+    if (photoReplyToUser) $('photoReplyAtText').textContent = '回复 ' + photoReplyToUser.nickname;
+  }
+  let classmatesInit = false;
+  async function openClassmates() {
+    openOverlay('classmatesOverlay');
+    $('cmProfile').replaceChildren();
+    if (!classmatesInit) {
+      classmatesInit = true;
+      cohortOptions($('cmCohortSelect'));
+      const nSel = $('cmClassSelect'); nSel.replaceChildren();
+      const all = document.createElement('option'); all.value = ''; all.textContent = '全部班级'; nSel.appendChild(all);
+      for (let c = 1; c <= 30; c++) {
+        const o = document.createElement('option'); o.value = String(c); o.textContent = c + ' 班'; nSel.appendChild(o);
+      }
+      const u = currentUser();
+      if (u && u.cohort) $('cmCohortSelect').value = String(u.cohort);
+      if (u && u.class_no) $('cmClassSelect').value = String(u.class_no);
+    }
+    loadClassmates();
+  }
+  async function loadClassmates() {
+    const wrap = $('cmList');
+    wrap.replaceChildren();
+    const loading = document.createElement('div'); loading.className = 'list-note'; loading.textContent = '正在加载…';
+    wrap.appendChild(loading);
+    const params = new URLSearchParams();
+    if ($('cmCohortSelect').value) params.set('cohort', $('cmCohortSelect').value);
+    if ($('cmClassSelect').value) params.set('class_no', $('cmClassSelect').value);
+    try {
+      const data = await api('/api/classmates?' + params.toString());
+      const list = data.classmates || [];
+      wrap.replaceChildren();
+      if (!list.length) {
+        const e = document.createElement('div'); e.className = 'list-note';
+        e.textContent = '这个筛选下还没有填了标签的同学。换个届别或班级试试。';
+        wrap.appendChild(e); return;
+      }
+      list.forEach(m => {
+        const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'lb-item';
+        const avatar = document.createElement('span'); avatar.className = 'me-avatar'; avatar.style.cssText = 'width:42px;height:42px;font-size:20px;flex:0 0 42px';
+        avatar.textContent = '🌺';
+        const body = document.createElement('span'); body.className = 'lb-body';
+        const name = document.createElement('span'); name.className = 'lb-caption';
+        renderAuthorInto(name, m);
+        const meta = document.createElement('span'); meta.className = 'lb-meta';
+        meta.textContent = '便签 ' + (m.notes_count || 0) + ' · 照片 ' + (m.photos_count || 0);
+        body.append(name, meta);
+        const arrow = document.createElement('span'); arrow.textContent = '›';
+        btn.append(avatar, body, arrow);
+        btn.addEventListener('click', () => loadClassmateProfile(m.id));
+        wrap.appendChild(btn);
+      });
+    } catch (err) {
+      wrap.replaceChildren();
+      const fail = document.createElement('div'); fail.className = 'list-note';
+      fail.textContent = err && err.message ? err.message : '加载失败';
+      wrap.appendChild(fail);
+    }
+  }
+  async function loadClassmateProfile(userId) {
+    const wrap = $('cmProfile');
+    wrap.replaceChildren();
+    const loading = document.createElement('div'); loading.className = 'list-note'; loading.textContent = '正在加载这位同学的回忆…';
+    wrap.appendChild(loading);
+    try {
+      const data = await api('/api/users/' + encodeURIComponent(userId) + '/public');
+      wrap.replaceChildren();
+      const sec = (title) => {
+        const t = document.createElement('div'); t.className = 'menu-section-title'; t.textContent = title;
+        wrap.appendChild(t);
+      };
+      sec('🌺 ' + data.user.nickname + (data.user.label ? ' · ' + data.user.label : '') + (data.user.member_no ? ' · No.' + data.user.member_no : ''));
+      if (!data.notes.length && !data.photos.length) {
+        const e = document.createElement('div'); e.className = 'list-note';
+        e.textContent = '这位同学还没有留下便签或照片。'; wrap.appendChild(e); return;
+      }
+      if (data.notes.length) {
+        sec('✉️ 他的便签');
+        data.notes.forEach(note => wrap.appendChild(noteCardButton(note, () => openNoteFromList(note, 'classmatesOverlay'))));
+      }
+      if (data.photos.length) {
+        sec('📷 他的照片');
+        const grid = document.createElement('div'); grid.className = 'photo-grid';
+        grid.addEventListener('click', () => closeOverlay('classmatesOverlay'), {once: true});
+        renderPhotoGrid(grid, data.photos);
+        wrap.appendChild(grid);
+      }
+      wrap.scrollIntoView({behavior: 'smooth', block: 'start'});
+    } catch (err) {
+      wrap.replaceChildren();
+      const fail = document.createElement('div'); fail.className = 'list-note';
+      fail.textContent = err && err.message ? err.message : '加载失败';
+      wrap.appendChild(fail);
+    }
+  }
+  function initV5() {
+    $('noteEditBtn').addEventListener('click', () => {
+      const note = notes.find(n => String(n.id) === String(currentReadId)); if (!note) return;
+      $('noteEditInput').value = note.content || '';
+      $('noteEditCount').textContent = $('noteEditInput').value.length + ' / 300';
+      $('noteEditBox').hidden = false;
+      $('noteEditInput').focus();
+    });
+    $('noteEditInput').addEventListener('input', () => { $('noteEditCount').textContent = $('noteEditInput').value.length + ' / 300'; });
+    $('noteEditCancel').addEventListener('click', () => { $('noteEditBox').hidden = true; });
+    $('noteEditSave').addEventListener('click', async () => {
+      const content = $('noteEditInput').value.trim();
+      if (!content) { toast('便签内容不能为空'); return; }
+      const btn = $('noteEditSave'); btn.disabled = true;
+      try {
+        const data = await api('/api/notes/' + encodeURIComponent(currentReadId),
+          {method: 'PATCH', body: JSON.stringify({content})});
+        if (data.note) {
+          notes = notes.map(n => String(n.id) === String(data.note.id) ? data.note : n);
+          $('readContent').textContent = data.note.content;
+          $('readTime').textContent = formatTime(data.note.created_at) + ' · 已编辑';
+          renderMarkers();
+        }
+        $('noteEditBox').hidden = true;
+        toast('便签已更新');
+      } catch (err) { toast(err && err.message ? err.message : '编辑失败，请稍后重试'); }
+      finally { btn.disabled = false; }
+    });
+    $('photoEditBtn').addEventListener('click', () => {
+      if (!currentPhoto) return;
+      $('photoEditInput').value = currentPhoto.caption || '';
+      $('photoEditCount').textContent = $('photoEditInput').value.length + ' / 100';
+      $('photoEditBox').hidden = false;
+      $('photoEditInput').focus();
+    });
+    $('photoEditInput').addEventListener('input', () => { $('photoEditCount').textContent = $('photoEditInput').value.length + ' / 100'; });
+    $('photoEditCancel').addEventListener('click', () => { $('photoEditBox').hidden = true; });
+    $('photoEditSave').addEventListener('click', async () => {
+      if (!currentPhoto) return;
+      const caption = $('photoEditInput').value.trim();
+      const btn = $('photoEditSave'); btn.disabled = true;
+      try {
+        const data = await api('/api/photos/' + encodeURIComponent(currentPhoto.id),
+          {method: 'PATCH', body: JSON.stringify({caption: caption || null})});
+        if (data.photo) {
+          currentPhoto = data.photo;
+          $('photoCaptionText').textContent = data.photo.caption || '';
+          $('photoCaptionText').hidden = !data.photo.caption;
+        }
+        $('photoEditBox').hidden = true;
+        toast('照片说明已更新');
+      } catch (err) { toast(err && err.message ? err.message : '编辑失败，请稍后重试'); }
+      finally { btn.disabled = false; }
+    });
+    $('classGoBtn').addEventListener('click', loadClassContent);
+    $('cmSearchBtn').addEventListener('click', loadClassmates);
+    $('cmCohortSelect').addEventListener('change', loadClassmates);
+    $('cmClassSelect').addEventListener('change', loadClassmates);
+    $('photoReplyAtCancel').addEventListener('click', () => { photoReplyToUser = null; updatePhotoReplyAtChip(); });
+    ['featuredOverlay', 'classOverlay', 'classmatesOverlay'].forEach(id =>
+      $(id).addEventListener('click', e => { if (e.target.id === id) closeOverlay(id); }));
+  }
+
   function initV3() {
+    initV5();
     $('chooserPhoto').addEventListener('click', () => {
       closeOverlay('chooserOverlay');
       if (chooserPos) openUpload({dest: 'map', x: chooserPos.x, y: chooserPos.y, place_id: null});
@@ -3281,7 +3829,7 @@ async function loadPlacePhotos() {
   renderMarkers();
   initV2();
   mapImg.addEventListener('load',()=>{fitMap();applyTransform()},{once:true});
-  mapImg.addEventListener('error',()=>{showStorageWarning('校园底图加载失败。请确认 IMG_4772.jpeg 仍与 index.html 位于同一目录。');fitMap()},{once:true});
+  mapImg.addEventListener('error',()=>{showStorageWarning('校园底图加载失败，请检查网络后刷新页面。');fitMap()},{once:true});
   if (mapImg.complete) fitMap();
   else { fitMap(); }
 })();
