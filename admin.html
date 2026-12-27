@@ -1,0 +1,1602 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6efe5">
+<meta name="robots" content="noindex,nofollow">
+<title>管理员后台 · 凤凰花开的路口</title>
+<style>
+:root{
+  --ink:#40372f;--muted:#88796d;--paper:#fffaf2;--cream:#f6efe5;--line:rgba(76,58,43,.12);
+  --terra:#c96f4a;--terra-dark:#9f4f35;--pink:#f2d2ca;--gold:#f3dfab;--sage:#d9e0ce;
+  --shadow:0 18px 50px rgba(62,43,29,.13);--safe-b:env(safe-area-inset-bottom,0px);
+  --ok:#49613f;--ok-bg:#e6eddf;--bad:#8b3f30;--bad-bg:#f9e2dc;--warn:#784b2b;--warn-bg:#fff0db;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--cream);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid rgba(201,111,74,.35);outline-offset:2px}
+button:disabled{opacity:.55;cursor:not-allowed}
+[hidden]{display:none!important}
+
+/* ---------- 顶栏 ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(246,239,229,.94);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px}
+.topbar-inner{max-width:1080px;margin:auto;display:flex;align-items:center;gap:12px}
+.brand-mark{width:39px;height:39px;border-radius:50% 50% 50% 8px;background:var(--terra);color:#fff8ee;
+  display:grid;place-items:center;font-size:21px;box-shadow:0 5px 14px #9b53332b;flex-shrink:0}
+.brand-copy{min-width:0;flex:1}
+.brand-copy h1{font-family:"Songti SC",STSong,serif;font-size:18px;letter-spacing:.08em;margin:0;font-weight:650;white-space:nowrap}
+.brand-copy p{font-size:11px;letter-spacing:.04em;color:var(--muted);margin:3px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{display:flex;gap:7px;flex-shrink:0;align-items:center}
+.user-chip{font-size:12px;color:#715a48;background:#f2e6d6;border-radius:100px;padding:7px 11px;max-width:220px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{border:0;border-radius:13px;min-height:42px;padding:0 16px;font-size:13px;font-weight:650;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none}
+.btn-primary{background:var(--terra);color:#fffaf2;box-shadow:0 5px 13px #b7624226}
+.btn-primary:active{background:var(--terra-dark)}
+.btn-secondary{background:#efe2d2;color:#59483b}
+.btn-ghost{background:rgba(255,250,242,.88);border:1px solid var(--line);color:var(--ink)}
+.btn-danger{background:var(--bad-bg);color:var(--bad)}
+.btn-ok{background:var(--ok-bg);color:var(--ok)}
+.btn-sm{min-height:36px;padding:0 12px;font-size:12px;border-radius:11px}
+.btn-big{min-height:52px;font-size:16px;border-radius:15px;width:100%}
+
+/* ---------- 布局 ---------- */
+.wrap{max-width:1080px;margin:auto;padding:18px 16px calc(48px + var(--safe-b))}
+.nav{position:sticky;top:63px;z-index:30;display:flex;gap:7px;overflow-x:auto;padding:10px 2px;
+  background:linear-gradient(180deg,var(--cream) 78%,transparent);scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:650;color:#715a48;background:var(--paper);
+  border:1px solid var(--line);border-radius:100px;padding:8px 15px}
+.nav a:active{background:#f4e8d9}
+.nav a.nav-announce{background:var(--terra);color:#fffaf2;border-color:var(--terra)}
+section{scroll-margin-top:118px;margin-top:22px}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 2px 12px}
+.section-head h2{font-family:"Songti SC",STSong,serif;font-size:21px;font-weight:650;margin:0;letter-spacing:.04em}
+.section-head p{margin:0;font-size:12px;color:var(--muted)}
+.card{background:var(--paper);border:1px solid rgba(255,255,255,.78);border-radius:22px;
+  box-shadow:0 10px 30px rgba(62,43,29,.08);padding:18px}
+.card + .card{margin-top:14px}
+
+/* ---------- 公告（醒目置顶） ---------- */
+.announce-card{border:2px solid var(--terra);background:linear-gradient(150deg,#fff6e8,#fffaf2 55%);
+  box-shadow:0 16px 42px rgba(159,79,53,.20);padding:22px}
+.announce-kicker{display:inline-flex;align-items:center;gap:7px;background:var(--terra);color:#fffaf2;
+  font-size:12px;font-weight:750;letter-spacing:.12em;border-radius:100px;padding:6px 13px;margin-bottom:12px}
+.announce-card h2{font-family:"Songti SC",STSong,serif;font-size:26px;margin:0 0 6px;letter-spacing:.04em}
+.announce-sub{font-size:13px;line-height:1.7;color:#715a48;margin:0 0 16px}
+.field{margin:13px 0}
+.field label{display:flex;justify-content:space-between;gap:8px;color:#78685b;font-size:12px;font-weight:650;margin-bottom:7px}
+.field label .count{font-weight:400;color:#b3a08e}
+.field input,.field textarea,.field select{display:block;width:100%;border:1px solid #e5d9ca;border-radius:13px;
+  background:#fffdf9;color:var(--ink);padding:12px 13px;font-size:15px;outline:none}
+.field textarea{resize:vertical;min-height:104px;line-height:1.7}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#d99a7d;box-shadow:0 0 0 3px #d99a7d20}
+.current-announce{margin-top:18px;border:1px dashed #d99a7d;background:#fff3e4;border-radius:16px;padding:15px 16px}
+.current-announce .ca-label{font-size:11px;font-weight:750;letter-spacing:.14em;color:var(--terra-dark);margin-bottom:7px}
+.current-announce .ca-title{font-size:16px;font-weight:750;overflow-wrap:anywhere}
+.current-announce .ca-content{font-size:14px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:5px;color:#55463a}
+.current-announce .ca-meta{font-size:11px;color:var(--muted);margin-top:9px}
+.current-announce .ca-actions{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.none-note{font-size:13px;color:var(--muted);line-height:1.7}
+.history{margin-top:16px}
+.history h3{font-size:14px;margin:0 0 10px;color:#715a48}
+.history-item{display:flex;gap:12px;align-items:flex-start;padding:12px 2px;border-top:1px solid var(--line)}
+.history-item .hi-main{flex:1;min-width:0}
+.history-item .hi-title{font-size:14px;font-weight:700;overflow-wrap:anywhere}
+.history-item .hi-content{font-size:13px;line-height:1.65;color:#6c5c4e;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:3px}
+.history-item .hi-meta{font-size:11px;color:var(--muted);margin-top:5px}
+
+/* ---------- 通用小件 ---------- */
+.badge{display:inline-flex;align-items:center;border-radius:100px;padding:3px 9px;font-size:11px;font-weight:700;vertical-align:1px}
+.badge-live{background:var(--terra);color:#fffaf2}
+.badge-off{background:#ece1d2;color:#8b7765}
+.badge-deleted{background:var(--bad-bg);color:var(--bad)}
+.badge-ok{background:var(--ok-bg);color:var(--ok)}
+.badge-warn{background:var(--warn-bg);color:var(--warn)}
+.badge-admin{background:var(--gold);color:#6d5518}
+.empty{padding:26px 16px;text-align:center;color:var(--muted);font-size:13px;line-height:1.8}
+.error-box{padding:16px;border-radius:15px;background:var(--bad-bg);color:var(--bad);font-size:13px;line-height:1.7;
+  display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.loading{padding:22px 16px;text-align:center;color:var(--muted);font-size:13px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:13px}
+.toolbar input[type="search"]{flex:1;min-width:170px;border:1px solid #e5d9ca;border-radius:12px;background:#fffdf9;
+  color:var(--ink);padding:10px 12px;font-size:14px;outline:none}
+.toolbar select{border:1px solid #e5d9ca;border-radius:12px;background:#fffdf9;color:var(--ink);padding:10px;font-size:13px}
+.load-more{margin-top:14px;text-align:center}
+.list-note{font-size:11px;color:var(--muted);margin-top:10px;text-align:center}
+
+/* ---------- 总览 ---------- */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:11px}
+.stat-card{background:var(--paper);border:1px solid rgba(255,255,255,.78);border-radius:18px;padding:16px 15px 14px;
+  box-shadow:0 8px 24px rgba(62,43,29,.07);text-align:left;width:100%}
+.stat-card .stat-num{font-family:"Songti SC",STSong,serif;font-size:31px;font-weight:650;line-height:1.15}
+.stat-card .stat-label{font-size:12px;color:var(--muted);margin-top:4px}
+.stat-card.alert{border:1.5px solid var(--terra);background:#fff3e4}
+.stat-card.alert .stat-num{color:var(--terra-dark)}
+.chart-card h3{font-size:15px;margin:0 0 4px}
+.chart-card .chart-sub{font-size:12px;color:var(--muted);margin:0 0 12px;line-height:1.6}
+.chart-scroll{overflow-x:auto}
+canvas.chart{display:block;height:252px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#715a48;margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:18px;height:3px;border-radius:2px;display:inline-block}
+.storage-bar{height:16px;border-radius:100px;background:#efe2d2;overflow:hidden;margin:12px 0 9px}
+.storage-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,#e0a37e,var(--terra));min-width:2px;transition:width .4s}
+.storage-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:#715a48;line-height:1.7}
+
+/* ---------- 列表项 ---------- */
+.item{display:flex;gap:13px;padding:14px 2px;border-top:1px solid var(--line);align-items:flex-start}
+.item:first-child{border-top:0}
+.item.is-deleted{opacity:.62}
+.item-main{flex:1;min-width:0}
+.item-content{font-size:14px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+.item-meta{font-size:11.5px;color:var(--muted);line-height:1.8;margin-top:5px;overflow-wrap:anywhere}
+.item-meta .author{color:#775b49;font-weight:700}
+.item-actions{display:flex;flex-direction:column;gap:7px;flex-shrink:0}
+.thumb{width:84px;height:84px;flex:0 0 84px;border-radius:14px;background:#f0e7db;display:grid;place-items:center;
+  overflow:hidden;color:#a38d7a;font-size:11px;text-align:center;padding:6px;line-height:1.5}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.report-reason{font-size:13px;color:var(--bad);font-weight:650;line-height:1.7;overflow-wrap:anywhere}
+.nav .nav-count{background:var(--terra);color:#fffaf2;border-radius:100px;padding:1px 8px;font-size:11px;margin-left:5px}
+.feedback-reply{margin-top:10px;border-left:3px solid var(--terra);background:#fff3e4;border-radius:0 12px 12px 0;
+  padding:10px 13px;font-size:13.5px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+.feedback-reply .fr-label{font-size:11px;font-weight:750;letter-spacing:.1em;color:var(--terra-dark);margin-bottom:4px}
+.feedback-form{margin-top:11px}
+.feedback-form textarea{display:block;width:100%;border:1px solid #e5d9ca;border-radius:13px;background:#fffdf9;
+  color:var(--ink);padding:11px 13px;font-size:14px;line-height:1.7;resize:vertical;min-height:76px;outline:none}
+.feedback-form textarea:focus{border-color:#d99a7d;box-shadow:0 0 0 3px #d99a7d20}
+.feedback-form .ff-actions{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:6px}
+.tab{border:1px solid var(--line);background:#fffdf8;color:#715a48;border-radius:100px;padding:9px 17px;
+  font-size:13px;font-weight:700;min-height:40px}
+.tab[aria-selected="true"]{background:var(--terra);border-color:var(--terra);color:#fffaf2}
+
+/* ---------- 用户表 ---------- */
+.table-scroll{overflow-x:auto;margin:0 -4px;padding:0 4px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px}
+th{text-align:left;font-size:11.5px;color:var(--muted);font-weight:700;padding:9px 10px;border-bottom:1.5px solid var(--line);white-space:nowrap}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.65}
+tr.is-disabled td{opacity:.6}
+td .u-name{font-weight:750;font-size:14px}
+td .u-sub{font-size:11.5px;color:var(--muted)}
+td .u-email{overflow-wrap:anywhere}
+
+/* ---------- 登录 / 无权限 ---------- */
+.center-view{max-width:440px;margin:9vh auto 0;padding:0 16px}
+.auth-card{background:var(--paper);border:1px solid rgba(255,255,255,.78);border-radius:24px;
+  box-shadow:var(--shadow);padding:28px 24px 22px}
+.auth-kicker{font-size:10px;letter-spacing:.18em;color:var(--terra-dark);font-weight:750;margin-bottom:9px}
+.auth-card h2{font-family:"Songti SC",STSong,serif;font-size:25px;margin:0 0 8px;font-weight:650}
+.auth-card .auth-intro{font-size:13px;line-height:1.75;color:#78685b;margin:0 0 8px}
+.auth-message{display:none;border-radius:12px;padding:10px 12px;margin:13px 0 2px;font-size:12.5px;line-height:1.65;
+  overflow-wrap:anywhere;background:#f3eadb;color:#6d533c}
+.auth-message.show{display:block}
+.auth-message.error{background:var(--bad-bg);color:var(--bad)}
+.auth-message.success{background:var(--ok-bg);color:var(--ok)}
+.auth-foot{font-size:11px;color:#9a8b7c;text-align:center;margin-top:15px;line-height:1.7}
+.denied-icon{font-size:38px;text-align:center;margin-bottom:8px}
+
+/* ---------- Toast ---------- */
+.toast{position:fixed;z-index:90;left:50%;bottom:calc(24px + var(--safe-b));transform:translate(-50%,12px);opacity:0;
+  pointer-events:none;max-width:calc(100% - 32px);padding:11px 16px;background:#44372e;color:#fff8ee;border-radius:12px;
+  font-size:13px;line-height:1.55;box-shadow:0 8px 25px #33241930;transition:opacity .2s,transform .2s;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.error{background:#7c3527}
+
+@media(max-width:640px){
+  .user-chip{display:none}
+  .brand-copy h1{font-size:16px}
+  .announce-card{padding:18px 16px}
+  .announce-card h2{font-size:23px}
+  .item-actions{flex-direction:row}
+  .item{flex-wrap:wrap}
+  .item-main{flex-basis:calc(100% - 100px)}
+  .nav{top:61px}
+  section{scroll-margin-top:112px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-mark" aria-hidden="true">❀</div>
+    <div class="brand-copy">
+      <h1>凤凰花开的路口</h1>
+      <p>管理员后台</p>
+    </div>
+    <div class="top-actions">
+      <span class="user-chip" id="userChip" hidden></span>
+      <button class="btn btn-ghost btn-sm" id="refreshAllBtn" type="button" hidden>刷新全部</button>
+      <button class="btn btn-secondary btn-sm" id="logoutBtn" type="button" hidden>退出登录</button>
+    </div>
+  </div>
+</header>
+
+<!-- 恢复登录态中 -->
+<div class="center-view" id="bootView">
+  <div class="auth-card"><p class="loading">正在确认登录状态…</p></div>
+</div>
+
+<!-- 登录 -->
+<div class="center-view" id="loginView" hidden>
+  <div class="auth-card">
+    <div class="auth-kicker">ADMIN · 管理员后台</div>
+    <h2>管理员登录</h2>
+    <p class="auth-intro">使用本站账号的邮箱和密码登录。只有管理员账号可以进入后台，权限由服务器校验。</p>
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="loginEmail">邮箱</label>
+        <input id="loginEmail" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com" required>
+      </div>
+      <div class="field">
+        <label for="loginPassword">密码</label>
+        <input id="loginPassword" type="password" autocomplete="current-password" placeholder="输入密码" required>
+      </div>
+      <div class="auth-message" id="loginMessage" role="status" aria-live="polite"></div>
+      <button class="btn btn-primary btn-big" id="loginBtn" type="submit" style="margin-top:14px">登录后台</button>
+    </form>
+    <p class="auth-foot">登录状态与主站共用，在这里退出也会退出主站登录。</p>
+  </div>
+</div>
+
+<!-- 无权限 -->
+<div class="center-view" id="deniedView" hidden>
+  <div class="auth-card">
+    <div class="denied-icon" aria-hidden="true">🌸</div>
+    <h2 style="text-align:center">这个账号没有管理员权限</h2>
+    <p class="auth-intro" id="deniedText" style="text-align:center">服务器已拒绝该账号访问管理员接口（403）：当前登录的账号不是管理员。如需管理，请退出后换管理员账号登录。</p>
+    <button class="btn btn-primary btn-big" id="deniedLogoutBtn" type="button" style="margin-top:12px">退出并换账号登录</button>
+    <p class="auth-foot"><a href="./index.html" style="color:var(--terra-dark)">返回主站</a></p>
+  </div>
+</div>
+
+<!-- 后台主体 -->
+<main class="wrap" id="appView" hidden>
+  <nav class="nav" aria-label="后台分区">
+    <a class="nav-announce" href="#sec-announce">📣 发布公告</a>
+    <a href="#sec-overview">数据总览</a>
+    <a href="#sec-reports">举报队列</a>
+    <a href="#sec-feedback">反馈留言<span class="nav-count" id="feedbackNavCount" hidden></span></a>
+    <a href="#sec-content">内容管理</a>
+    <a href="#sec-users">用户管理</a>
+  </nav>
+
+  <!-- 公告发布：置顶醒目区 -->
+  <section id="sec-announce">
+    <div class="card announce-card">
+      <span class="announce-kicker">📣 公告发布</span>
+      <h2>给全站发一条公告</h2>
+      <p class="announce-sub">写好标题和正文，点「立即发布」即可同步到主站顶部公告栏；新公告发布后，旧公告会自动下线。</p>
+      <form id="announceForm" novalidate>
+        <div class="field">
+          <label for="announceTitle">公告标题 <span class="count" id="announceTitleCount">0 / 120</span></label>
+          <input id="announceTitle" type="text" maxlength="120" placeholder="例如：网站二期上线啦">
+        </div>
+        <div class="field">
+          <label for="announceContent">公告正文 <span class="count" id="announceContentCount">0 / 2000</span></label>
+          <textarea id="announceContent" maxlength="2000" placeholder="写给所有校友的话，会显示在主站顶部…"></textarea>
+        </div>
+        <button class="btn btn-primary btn-big" id="announcePublishBtn" type="submit">📣 立即发布到主站</button>
+      </form>
+      <div id="currentAnnounceBox"></div>
+      <div class="history" id="announceHistoryBox"></div>
+    </div>
+  </section>
+
+  <!-- 数据总览 -->
+  <section id="sec-overview">
+    <div class="section-head"><h2>数据总览</h2><p id="statsUpdatedAt"></p></div>
+    <div id="statsBox"><div class="card"><p class="loading">正在加载数据…</p></div></div>
+    <div class="card chart-card" style="margin-top:14px">
+      <h3>近 30 天新增</h3>
+      <p class="chart-sub">每天新增的用户、便签与照片。</p>
+      <div class="chart-scroll"><canvas class="chart" id="dailyChart" aria-label="近30天新增折线图"></canvas></div>
+      <div class="legend">
+        <span><i style="background:#c96f4a"></i>新用户</span>
+        <span><i style="background:#7d8f69"></i>新便签</span>
+        <span><i style="background:#6b8cae"></i>新照片</span>
+      </div>
+    </div>
+    <div class="card chart-card">
+      <h3>入学届分布</h3>
+      <p class="chart-sub">按入学届别统计注册用户数（未填写入学届的单独一柱）。</p>
+      <div class="chart-scroll"><canvas class="chart" id="cohortChart" aria-label="入学届分布柱状图"></canvas></div>
+    </div>
+    <div class="card chart-card">
+      <h3>照片存储用量</h3>
+      <p class="chart-sub">本站自计数统计，非服务商官方账单。</p>
+      <div id="storageBox"><p class="loading">正在加载…</p></div>
+    </div>
+  </section>
+
+  <!-- 举报队列 -->
+  <section id="sec-reports">
+    <div class="section-head"><h2>举报队列</h2><p id="reportsCount"></p></div>
+    <div class="card">
+      <div id="reportsBox"><p class="loading">正在加载举报…</p></div>
+    </div>
+  </section>
+
+  <!-- 反馈留言 -->
+  <section id="sec-feedback">
+    <div class="section-head"><h2>反馈留言</h2><p id="feedbackCount"></p></div>
+    <div class="card">
+      <div class="toolbar">
+        <input type="search" id="feedbackSearch" placeholder="搜索反馈内容 / 作者 / 邮箱…" aria-label="搜索反馈">
+        <select id="feedbackFilter" aria-label="按反馈状态筛选">
+          <option value="all">全部反馈</option>
+          <option value="unread">未读</option>
+          <option value="read">已读未回复</option>
+          <option value="replied">已回复</option>
+        </select>
+      </div>
+      <div id="feedbackBox"><p class="loading">正在加载反馈…</p></div>
+      <p class="list-note" id="feedbackNote"></p>
+    </div>
+  </section>
+
+  <!-- 内容管理 -->
+  <section id="sec-content">
+    <div class="section-head"><h2>内容管理</h2><p>删除为软删除，可随时恢复</p></div>
+    <div class="card">
+      <div class="tabs" role="tablist" aria-label="内容类型">
+        <button class="tab" type="button" role="tab" data-tab="notes" aria-selected="true">便签</button>
+        <button class="tab" type="button" role="tab" data-tab="replies" aria-selected="false">回复</button>
+        <button class="tab" type="button" role="tab" data-tab="photos" aria-selected="false">照片</button>
+        <button class="tab" type="button" role="tab" data-tab="photo-comments" aria-selected="false">照片评论</button>
+      </div>
+      <div class="toolbar">
+        <input type="search" id="contentSearch" placeholder="搜索已加载内容 / 作者 / 编号…" aria-label="搜索内容">
+        <select id="contentFilter" aria-label="按状态筛选">
+          <option value="all">全部（含已删除）</option>
+          <option value="active">未删除</option>
+          <option value="deleted">已删除</option>
+        </select>
+      </div>
+      <div id="contentBox"><p class="loading">正在加载内容…</p></div>
+      <div class="load-more"><button class="btn btn-secondary" id="contentMoreBtn" type="button" hidden>加载更多</button></div>
+      <p class="list-note" id="contentNote"></p>
+    </div>
+  </section>
+
+  <!-- 用户管理 -->
+  <section id="sec-users">
+    <div class="section-head"><h2>用户管理</h2><p>禁用后不能登录，已有内容保留</p></div>
+    <div class="card">
+      <div class="toolbar">
+        <input type="search" id="userSearch" placeholder="搜索已加载用户的邮箱 / 昵称 / 标签…" aria-label="搜索用户">
+      </div>
+      <div id="usersBox"><p class="loading">正在加载用户…</p></div>
+      <div class="load-more"><button class="btn btn-secondary" id="usersMoreBtn" type="button" hidden>加载更多用户</button></div>
+      <p class="list-note" id="usersNote"></p>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function initAdmin() {
+  'use strict';
+  var API_BASE = 'https://phoenix-flower-api.pages.dev';
+  var TOKEN_KEY = 'phoenix_session_token';
+  var PAGE_SIZE = 50;
+
+  function $(id) { return document.getElementById(id); }
+
+  /* ---------------- 状态 ---------------- */
+  var currentUser = null;
+  var statsData = null;
+  var announcements = [];
+  var currentAnnouncementId = null;
+  var reports = [];
+  var feedbackItems = [];
+  var activeTab = 'notes';
+  var contentState = {
+    'notes':          { items: [], offset: 0, hasMore: false, loaded: false },
+    'replies':        { items: [], offset: 0, hasMore: false, loaded: false },
+    'photos':         { items: [], offset: 0, hasMore: false, loaded: false },
+    'photo-comments': { items: [], offset: 0, hasMore: false, loaded: false }
+  };
+  var usersState = { items: [], offset: 0, hasMore: false, loaded: false };
+  var thumbUrls = [];
+  var deniedShown = false;
+
+  var TAB_LABEL = { 'notes': '便签', 'replies': '回复', 'photos': '照片', 'photo-comments': '照片评论' };
+  var TARGET_LABEL = { note: '便签', reply: '回复', photo: '照片', photo_comment: '照片评论' };
+  var MEMBER_LABEL = { graduate: '毕业生', student: '在校生', teacher: '老师', other: '其他' };
+
+  /* ---------------- 工具（用户内容一律 textContent） ---------------- */
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = String(text);
+    return node;
+  }
+  function badge(text, kind) { return el('span', 'badge' + (kind ? ' badge-' + kind : ''), text); }
+  function num(v) { var n = Number(v); return isFinite(n) ? n : 0; }
+  function fmtNum(v) { return num(v).toLocaleString('zh-CN'); }
+  function fmtDate(ms) {
+    var n = Number(ms);
+    if (!n) return '时间未知';
+    var d = new Date(n);
+    if (isNaN(d.getTime())) return '时间未知';
+    function p(x) { return (x < 10 ? '0' : '') + x; }
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function fmtBytes(bytes) {
+    var b = num(bytes);
+    if (b < 1024) return b + ' B';
+    if (b < 1024 * 1024) return (b / 1024).toFixed(1) + ' KB';
+    if (b < 1024 * 1024 * 1024) return (b / 1024 / 1024).toFixed(1) + ' MB';
+    return (b / 1024 / 1024 / 1024).toFixed(2) + ' GB';
+  }
+  function labelOf(obj) {
+    if (!obj) return '';
+    if (obj.label) return String(obj.label);
+    if (obj.member_type === 'teacher') return '老师';
+    var parts = '';
+    if (obj.cohort) parts += String(Number(obj.cohort) % 100) + '届';
+    if (obj.class_no) parts += obj.class_no + '班';
+    else if (obj.class_label) parts += obj.class_label;
+    if (parts) return parts;
+    return MEMBER_LABEL[obj.member_type] || '';
+  }
+  function authorText(author) {
+    if (!author) return '未知作者';
+    var s = author.nickname || '未命名';
+    var label = labelOf(author);
+    if (label) s += '（' + label + '）';
+    if (author.member_no != null) s += ' · No.' + author.member_no;
+    return s;
+  }
+  var toastTimer = null;
+  function toast(text, isError) {
+    var t = $('toast');
+    t.textContent = text;
+    t.className = 'toast show' + (isError ? ' error' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.className = 'toast'; }, 3400);
+  }
+  function emptyBox(text) { return el('p', 'empty', text); }
+  function errorBox(message, retryFn) {
+    var box = el('div', 'error-box');
+    box.appendChild(el('span', '', message));
+    if (retryFn) {
+      var btn = el('button', 'btn btn-secondary btn-sm', '重试');
+      btn.type = 'button';
+      btn.addEventListener('click', retryFn);
+      box.appendChild(btn);
+    }
+    return box;
+  }
+  function setBusy(btn, busy, busyText) {
+    if (!btn) return;
+    if (busy) { btn.dataset.label = btn.textContent; btn.disabled = true; if (busyText) btn.textContent = busyText; }
+    else { btn.disabled = false; if (btn.dataset.label) btn.textContent = btn.dataset.label; }
+  }
+  /* 从响应里取出列表：优先指定键，否则取第一个数组字段，兼容后端键名差异 */
+  function pickList(data, keys) {
+    if (!data) return [];
+    if (Array.isArray(data)) return data;
+    for (var i = 0; i < keys.length; i++) if (Array.isArray(data[keys[i]])) return data[keys[i]];
+    for (var k in data) if (Array.isArray(data[k])) return data[k];
+    return [];
+  }
+
+  /* ---------------- 请求层 ---------------- */
+  function getToken() { try { return localStorage.getItem(TOKEN_KEY) || ''; } catch (_) { return ''; } }
+  function setToken(token) {
+    try { if (token) localStorage.setItem(TOKEN_KEY, token); else localStorage.removeItem(TOKEN_KEY); } catch (_) {}
+  }
+  function apiError(status, data) {
+    var err = new Error((data && data.error) || ('请求失败（' + status + '）'));
+    err.status = status;
+    err.code = data && data.code;
+    return err;
+  }
+  function api(path, options) {
+    options = options || {};
+    var headers = {};
+    if (options.body) headers['content-type'] = 'application/json';
+    if (!options.noAuth) {
+      var token = getToken();
+      if (token) headers.authorization = 'Bearer ' + token;
+    }
+    return fetch(API_BASE + path, {
+      method: options.method || 'GET',
+      headers: headers,
+      body: options.body
+    }).then(function (res) {
+      return res.text().then(function (text) {
+        var data = {};
+        try { data = text ? JSON.parse(text) : {}; } catch (_) { data = {}; }
+        if (!res.ok) {
+          if (res.status === 401 && !options.noAuth) handleSessionExpired();
+          throw apiError(res.status, data);
+        }
+        return data;
+      });
+    }, function () {
+      throw new Error('无法连接服务器，请检查网络后重试。');
+    });
+  }
+  function handleSessionExpired() {
+    setToken('');
+    currentUser = null;
+    showView('login');
+    loginMessage('登录已过期，请重新登录。', 'error');
+  }
+  function handleForbidden() {
+    if (deniedShown) return;
+    deniedShown = true;
+    showView('denied');
+  }
+  /* admin 接口统一错误处理：403 进无权限页，其余抛给调用方展示 */
+  function adminGuard(err) {
+    if (err && err.status === 403) { handleForbidden(); return true; }
+    return false;
+  }
+
+  /* ---------------- 视图切换 ---------------- */
+  function showView(name) {
+    $('bootView').hidden = name !== 'boot';
+    $('loginView').hidden = name !== 'login';
+    $('deniedView').hidden = name !== 'denied';
+    $('appView').hidden = name !== 'app';
+    var signedIn = name === 'app' || name === 'denied';
+    $('logoutBtn').hidden = !signedIn;
+    $('refreshAllBtn').hidden = name !== 'app';
+    $('userChip').hidden = !(signedIn && currentUser);
+    if (name !== 'denied') deniedShown = false;
+    if (currentUser) {
+      var chip = currentUser.nickname || currentUser.email || '管理员';
+      var label = labelOf(currentUser);
+      if (label) chip += '（' + label + '）';
+      $('userChip').textContent = chip;
+    }
+  }
+  function loginMessage(text, kind) {
+    var m = $('loginMessage');
+    m.textContent = text || '';
+    m.className = 'auth-message' + (text ? ' show ' + (kind || '') : '');
+  }
+
+  /* ---------------- 登录 / 退出 ---------------- */
+  function checkMe() {
+    return api('/api/auth/me').then(function (data) {
+      currentUser = data.user || null;
+      if (!currentUser) throw apiError(401, { error: '登录状态无效，请重新登录。' });
+      /* 是否管理员只认后端：拿管理员接口探一次，403 即明确拒绝。
+         前端不写管理员邮箱、也不拿 is_admin 字段自行放行/拦截。 */
+      return api('/api/admin/stats').then(function (stats) {
+        statsData = stats || {};
+        showView('app');
+        loadAll(false, true);
+        renderStats();
+        drawCharts();
+        return true;
+      }, function (err) {
+        if (err && err.status === 403) { showView('denied'); return false; }
+        if (err && err.status === 401) throw err;
+        /* 网络/服务器临时错误不误判权限：先进后台，各分区自带错误与重试 */
+        showView('app');
+        loadAll();
+        return true;
+      });
+    });
+  }
+  function boot() {
+    if (!getToken()) { showView('login'); return; }
+    showView('boot');
+    checkMe().catch(function (err) {
+      if (err && err.status === 401) return; /* 已切回登录页 */
+      if (err && err.status === 403) {
+        /* 账号被禁用等：停在登录页说明原因 */
+        setToken('');
+        showView('login');
+        loginMessage(err.message || '该账号无法登录。', 'error');
+        return;
+      }
+      showView('login');
+      loginMessage((err && err.message) || '暂时无法确认登录状态，请重试。', 'error');
+    });
+  }
+  $('loginForm').addEventListener('submit', function (event) {
+    event.preventDefault();
+    var email = $('loginEmail').value.trim();
+    var password = $('loginPassword').value;
+    if (!email) { loginMessage('请输入邮箱。', 'error'); return; }
+    if (!password) { loginMessage('请输入密码。', 'error'); return; }
+    loginMessage('');
+    var btn = $('loginBtn');
+    setBusy(btn, true, '登录中…');
+    api('/api/auth/login', {
+      method: 'POST', noAuth: true,
+      body: JSON.stringify({ email: email, password: password })
+    }).then(function (data) {
+      if (!data.token) throw new Error('登录失败：服务器未返回登录凭证。');
+      setToken(data.token);
+      $('loginPassword').value = '';
+      return checkMe(); /* 权限以管理员接口的后端校验（403）为准，不在前端写死管理员邮箱 */
+    }).then(function (isAdmin) {
+      if (isAdmin) toast('欢迎回来，管理员。');
+    }).catch(function (err) {
+      if (err && err.code === 'disabled') loginMessage('该账号已被禁用，无法登录。', 'error');
+      else loginMessage((err && err.message) || '登录失败，请稍后重试。', 'error');
+    }).then(function () { setBusy(btn, false); });
+  });
+  function logout() {
+    var done = function () {
+      setToken('');
+      currentUser = null;
+      showView('login');
+      loginMessage('已退出登录。', 'success');
+    };
+    if (!getToken()) { done(); return; }
+    api('/api/auth/logout', { method: 'POST' }).then(done, done);
+  }
+  $('logoutBtn').addEventListener('click', logout);
+  $('deniedLogoutBtn').addEventListener('click', logout);
+  $('refreshAllBtn').addEventListener('click', function () { loadAll(true); toast('正在刷新全部数据…'); });
+
+  function loadAll(resetLists, statsAlreadyLoaded) {
+    loadAnnouncements();
+    if (!statsAlreadyLoaded) loadStats();
+    loadReports();
+    loadFeedback();
+    if (resetLists) {
+      Object.keys(contentState).forEach(function (k) {
+        contentState[k] = { items: [], offset: 0, hasMore: false, loaded: false };
+      });
+      usersState = { items: [], offset: 0, hasMore: false, loaded: false };
+    }
+    loadContent(activeTab, true);
+    loadUsers(true);
+  }
+
+  /* ============================================================
+     公告
+     ============================================================ */
+  function isActiveAnnouncement(item) {
+    if (currentAnnouncementId != null) return String(item.id) === String(currentAnnouncementId);
+    return item.is_active === 1 || item.is_active === true || item.active === true;
+  }
+  function loadAnnouncements() {
+    var currentBox = $('currentAnnounceBox');
+    var historyBox = $('announceHistoryBox');
+    currentBox.replaceChildren(el('p', 'loading', '正在加载当前公告…'));
+    historyBox.replaceChildren();
+    var listP = api('/api/admin/announcements');
+    var currentP = api('/api/announcements').catch(function () { return null; });
+    Promise.all([listP, currentP]).then(function (results) {
+      announcements = pickList(results[0], ['announcements']);
+      var cur = results[1] && results[1].announcement;
+      currentAnnouncementId = cur ? cur.id : null;
+      /* 公开接口有生效公告、但历史列表里找不到时，把它补进列表展示 */
+      if (cur && !announcements.some(function (a) { return String(a.id) === String(cur.id); })) {
+        announcements.unshift(cur);
+      }
+      renderAnnouncements();
+    }).catch(function (err) {
+      if (adminGuard(err)) return;
+      if (err && err.status === 401) return;
+      currentBox.replaceChildren(errorBox('公告加载失败：' + err.message, loadAnnouncements));
+    });
+  }
+  function renderAnnouncements() {
+    var currentBox = $('currentAnnounceBox');
+    var historyBox = $('announceHistoryBox');
+    currentBox.replaceChildren();
+    historyBox.replaceChildren();
+
+    var current = null;
+    announcements.forEach(function (a) { if (!current && isActiveAnnouncement(a)) current = a; });
+
+    var wrap = el('div', 'current-announce');
+    wrap.appendChild(el('div', 'ca-label', '当前生效公告（主站顶部正在显示）'));
+    if (current) {
+      wrap.appendChild(el('div', 'ca-title', current.title || '（无标题）'));
+      wrap.appendChild(el('div', 'ca-content', current.content || ''));
+      wrap.appendChild(el('div', 'ca-meta', '发布于 ' + fmtDate(current.created_at)));
+      var actions = el('div', 'ca-actions');
+      var offBtn = el('button', 'btn btn-danger btn-sm', '下线这条公告');
+      offBtn.type = 'button';
+      offBtn.addEventListener('click', function () { deactivateAnnouncement(current, offBtn); });
+      actions.appendChild(offBtn);
+      wrap.appendChild(actions);
+    } else {
+      wrap.appendChild(el('p', 'none-note', '现在没有生效中的公告，主站顶部不会显示公告栏。在上方写一条并发布即可。'));
+    }
+    currentBox.appendChild(wrap);
+
+    historyBox.appendChild(el('h3', '', '历史公告（共 ' + announcements.length + ' 条）'));
+    if (!announcements.length) {
+      historyBox.appendChild(el('p', 'none-note', '还没有发布过公告。'));
+      return;
+    }
+    announcements.forEach(function (a) {
+      var row = el('div', 'history-item');
+      var main = el('div', 'hi-main');
+      var titleLine = el('div', 'hi-title');
+      titleLine.appendChild(document.createTextNode(a.title || '（无标题）'));
+      titleLine.appendChild(document.createTextNode(' '));
+      titleLine.appendChild(isActiveAnnouncement(a) ? badge('生效中', 'live') : badge('已下线', 'off'));
+      main.appendChild(titleLine);
+      main.appendChild(el('div', 'hi-content', a.content || ''));
+      main.appendChild(el('div', 'hi-meta', fmtDate(a.created_at)));
+      row.appendChild(main);
+      var delBtn = el('button', 'btn btn-danger btn-sm', '删除');
+      delBtn.type = 'button';
+      delBtn.addEventListener('click', function () { deleteAnnouncement(a, delBtn); });
+      row.appendChild(delBtn);
+      historyBox.appendChild(row);
+    });
+  }
+  function bindCounter(inputId, countId, max) {
+    var input = $(inputId);
+    var update = function () { $(countId).textContent = input.value.length + ' / ' + max; };
+    input.addEventListener('input', update);
+    update();
+  }
+  bindCounter('announceTitle', 'announceTitleCount', 120);
+  bindCounter('announceContent', 'announceContentCount', 2000);
+
+  $('announceForm').addEventListener('submit', function (event) {
+    event.preventDefault();
+    var title = $('announceTitle').value.trim();
+    var content = $('announceContent').value.trim();
+    if (!title) { toast('先写个公告标题吧。', true); $('announceTitle').focus(); return; }
+    if (!content) { toast('公告正文不能为空。', true); $('announceContent').focus(); return; }
+    var btn = $('announcePublishBtn');
+    setBusy(btn, true, '发布中…');
+    api('/api/admin/announcements', {
+      method: 'POST',
+      body: JSON.stringify({ title: title, content: content })
+    }).then(function () {
+      $('announceTitle').value = '';
+      $('announceContent').value = '';
+      $('announceTitle').dispatchEvent(new Event('input'));
+      $('announceContent').dispatchEvent(new Event('input'));
+      toast('公告已发布，主站顶部即刻同步。');
+      loadAnnouncements();
+    }).catch(function (err) {
+      if (adminGuard(err)) return;
+      toast('发布失败：' + err.message, true);
+    }).then(function () { setBusy(btn, false); });
+  });
+  function deactivateAnnouncement(item, btn) {
+    if (!window.confirm('下线当前公告？下线后主站顶部将不再显示公告栏。')) return;
+    setBusy(btn, true, '下线中…');
+    api('/api/admin/announcements/' + encodeURIComponent(item.id) + '/deactivate', { method: 'POST' })
+      .then(function () { toast('公告已下线。'); loadAnnouncements(); })
+      .catch(function (err) { if (!adminGuard(err)) toast('下线失败：' + err.message, true); })
+      .then(function () { setBusy(btn, false); });
+  }
+  function deleteAnnouncement(item, btn) {
+    var warn = isActiveAnnouncement(item)
+      ? '这条公告正在生效中，删除后主站将不再显示。确定删除？'
+      : '确定删除这条历史公告？删除后不可恢复。';
+    if (!window.confirm(warn)) return;
+    setBusy(btn, true, '删除中…');
+    api('/api/admin/announcements/' + encodeURIComponent(item.id), { method: 'DELETE' })
+      .then(function () { toast('公告已删除。'); loadAnnouncements(); })
+      .catch(function (err) { if (!adminGuard(err)) toast('删除失败：' + err.message, true); })
+      .then(function () { setBusy(btn, false); });
+  }
+
+  /* ============================================================
+     数据总览 + 图表
+     ============================================================ */
+  function loadStats() {
+    api('/api/admin/stats').then(function (data) {
+      statsData = data || {};
+      renderStats();
+      drawCharts();
+    }).catch(function (err) {
+      if (adminGuard(err)) return;
+      if (err && err.status === 401) return;
+      var card = el('div', 'card');
+      card.appendChild(errorBox('数据总览加载失败：' + err.message, loadStats));
+      $('statsBox').replaceChildren(card);
+      $('storageBox').replaceChildren(el('p', 'none-note', '暂无存储数据。'));
+    });
+  }
+  function renderStats() {
+    var totals = (statsData && statsData.totals) || {};
+    var pending = num(totals.reports_pending);
+    var defs = [
+      { label: '总用户', value: totals.users },
+      { label: '照片', value: totals.photos },
+      { label: '便签', value: totals.notes },
+      { label: '回复', value: totals.replies },
+      { label: '照片评论', value: totals.photo_comments != null ? totals.photo_comments : totals.comments },
+      { label: '待处理举报', value: pending, alert: pending > 0, target: 'sec-reports' }
+    ];
+    var grid = el('div', 'stat-grid');
+    defs.forEach(function (d) {
+      var card = el(d.target ? 'button' : 'div', 'stat-card' + (d.alert ? ' alert' : ''));
+      if (d.target) {
+        card.type = 'button';
+        card.addEventListener('click', function () {
+          document.getElementById(d.target).scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+      card.appendChild(el('div', 'stat-num', fmtNum(d.value)));
+      card.appendChild(el('div', 'stat-label', d.label + (d.alert ? ' · 点此处理' : '')));
+      grid.appendChild(card);
+    });
+    $('statsBox').replaceChildren(grid);
+    $('statsUpdatedAt').textContent = '更新于 ' + fmtDate(Date.now());
+    renderStorage();
+  }
+  function renderStorage() {
+    var storage = (statsData && statsData.storage) || {};
+    var bytes = num(storage.bytes);
+    var backend = String(storage.backend || '').toLowerCase();
+    var capacity = backend === 'kv' ? 1024 * 1024 * 1024 : 10 * 1024 * 1024 * 1024;
+    var backendLabel = backend === 'kv' ? 'KV（免费约 1 GB）' : backend === 'b2' ? 'Backblaze B2（免费 10 GB）' : '照片存储';
+    var pct = capacity ? Math.min(100, bytes / capacity * 100) : 0;
+    var box = $('storageBox');
+    box.replaceChildren();
+    var bar = el('div', 'storage-bar');
+    var fill = el('div', 'storage-fill');
+    fill.style.width = Math.max(pct, bytes > 0 ? 0.6 : 0) + '%';
+    bar.appendChild(fill);
+    box.appendChild(bar);
+    var meta = el('div', 'storage-meta');
+    meta.appendChild(el('span', '', '已用 ' + fmtBytes(bytes) + ' / 约 ' + fmtBytes(capacity) + '（' + pct.toFixed(pct < 1 ? 2 : 1) + '%）'));
+    meta.appendChild(el('span', '', backendLabel + ' · 共 ' + fmtNum(storage.photos) + ' 张照片'));
+    box.appendChild(meta);
+  }
+
+  function setupCanvas(canvas, minWidth) {
+    var parentWidth = canvas.parentElement ? canvas.parentElement.clientWidth : 0;
+    var cssWidth = Math.max(parentWidth || 320, minWidth || 0);
+    var cssHeight = 252;
+    var dpr = window.devicePixelRatio || 1;
+    canvas.style.width = cssWidth + 'px';
+    canvas.width = Math.round(cssWidth * dpr);
+    canvas.height = Math.round(cssHeight * dpr);
+    var ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, width: cssWidth, height: cssHeight };
+  }
+  function niceMax(v) {
+    if (v <= 5) return 5;
+    var pow = Math.pow(10, Math.floor(Math.log10(v)));
+    var n = v / pow;
+    var step = n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10;
+    return step * pow;
+  }
+  function chartEmpty(ctx, width, height, text) {
+    ctx.fillStyle = '#88796d';
+    ctx.font = '13px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(text, width / 2, height / 2);
+  }
+  function drawDailyChart() {
+    var canvas = $('dailyChart');
+    var daily = (statsData && Array.isArray(statsData.daily)) ? statsData.daily : [];
+    var s = setupCanvas(canvas, 560);
+    var ctx = s.ctx, W = s.width, H = s.height;
+    ctx.clearRect(0, 0, W, H);
+    if (!daily.length) { chartEmpty(ctx, W, H, '暂无近 30 天数据'); return; }
+    var series = [
+      { key: 'users', color: '#c96f4a' },
+      { key: 'notes', color: '#7d8f69' },
+      { key: 'photos', color: '#6b8cae' }
+    ];
+    var max = 0;
+    daily.forEach(function (d) {
+      series.forEach(function (sr) { max = Math.max(max, num(d[sr.key])); });
+    });
+    max = niceMax(max);
+    var padL = 38, padR = 14, padT = 16, padB = 30;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    var x = function (i) { return padL + (daily.length === 1 ? plotW / 2 : plotW * i / (daily.length - 1)); };
+    var y = function (v) { return padT + plotH * (1 - v / max); };
+    ctx.font = '11px sans-serif';
+    for (var g = 0; g <= 4; g++) {
+      var gv = max * g / 4, gy = y(gv);
+      ctx.strokeStyle = 'rgba(76,58,43,.10)';
+      ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(W - padR, gy); ctx.stroke();
+      ctx.fillStyle = '#a38d7a';
+      ctx.textAlign = 'right';
+      ctx.fillText(String(Math.round(gv)), padL - 7, gy + 4);
+    }
+    ctx.textAlign = 'center';
+    var labelEvery = Math.max(1, Math.ceil(daily.length / 6));
+    daily.forEach(function (d, i) {
+      if (i % labelEvery !== 0 && i !== daily.length - 1) return;
+      var label = String(d.date || '');
+      if (/^\d{12,}$/.test(label)) { /* 时间戳兜底 */
+        var dt = new Date(Number(label));
+        label = (dt.getMonth() + 1) + '-' + dt.getDate();
+      } else if (label.length >= 10) label = label.slice(5); /* MM-DD */
+      ctx.fillStyle = '#a38d7a';
+      ctx.fillText(label, x(i), H - 10);
+    });
+    series.forEach(function (sr) {
+      ctx.strokeStyle = sr.color;
+      ctx.lineWidth = 2.2;
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      daily.forEach(function (d, i) {
+        var px = x(i), py = y(num(d[sr.key]));
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+      ctx.fillStyle = sr.color;
+      daily.forEach(function (d, i) {
+        ctx.beginPath();
+        ctx.arc(x(i), y(num(d[sr.key])), 2.6, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    });
+  }
+  function drawCohortChart() {
+    var canvas = $('cohortChart');
+    var cohorts = (statsData && Array.isArray(statsData.cohorts)) ? statsData.cohorts.slice() : [];
+    cohorts.sort(function (a, b) {
+      if (!a.cohort) return 1;
+      if (!b.cohort) return -1;
+      return num(a.cohort) - num(b.cohort);
+    });
+    var s = setupCanvas(canvas, Math.max(420, cohorts.length * 58));
+    var ctx = s.ctx, W = s.width, H = s.height;
+    ctx.clearRect(0, 0, W, H);
+    if (!cohorts.length) { chartEmpty(ctx, W, H, '暂无入学届数据'); return; }
+    var max = 0;
+    cohorts.forEach(function (c) { max = Math.max(max, num(c.count)); });
+    max = niceMax(max);
+    var padL = 38, padR = 14, padT = 24, padB = 32;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    var y = function (v) { return padT + plotH * (1 - v / max); };
+    ctx.font = '11px sans-serif';
+    for (var g = 0; g <= 4; g++) {
+      var gv = max * g / 4, gy = y(gv);
+      ctx.strokeStyle = 'rgba(76,58,43,.10)';
+      ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(W - padR, gy); ctx.stroke();
+      ctx.fillStyle = '#a38d7a';
+      ctx.textAlign = 'right';
+      ctx.fillText(String(Math.round(gv)), padL - 7, gy + 4);
+    }
+    var slot = plotW / cohorts.length;
+    var barW = Math.min(44, slot * 0.58);
+    cohorts.forEach(function (c, i) {
+      var cx = padL + slot * i + slot / 2;
+      var top = y(num(c.count));
+      var bottom = y(0);
+      ctx.fillStyle = c.cohort ? '#c96f4a' : '#cbb9a4';
+      var r = Math.min(6, barW / 2, Math.max(0, bottom - top));
+      ctx.beginPath();
+      ctx.moveTo(cx - barW / 2, bottom);
+      ctx.lineTo(cx - barW / 2, top + r);
+      ctx.quadraticCurveTo(cx - barW / 2, top, cx - barW / 2 + r, top);
+      ctx.lineTo(cx + barW / 2 - r, top);
+      ctx.quadraticCurveTo(cx + barW / 2, top, cx + barW / 2, top + r);
+      ctx.lineTo(cx + barW / 2, bottom);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = '#40372f';
+      ctx.textAlign = 'center';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.fillText(fmtNum(c.count), cx, top - 7);
+      ctx.fillStyle = '#88796d';
+      ctx.font = '11.5px sans-serif';
+      ctx.fillText(c.cohort ? String(c.cohort) + '届' : '未填写', cx, H - 11);
+    });
+  }
+  function drawCharts() {
+    if ($('appView').hidden) return;
+    drawDailyChart();
+    drawCohortChart();
+  }
+  var resizeTimer = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(drawCharts, 180);
+  });
+
+  /* ============================================================
+     举报队列
+     ============================================================ */
+  function loadReports() {
+    var box = $('reportsBox');
+    if (!reports.length) box.replaceChildren(el('p', 'loading', '正在加载举报…'));
+    api('/api/admin/reports?status=pending').then(function (data) {
+      reports = pickList(data, ['reports']);
+      renderReports();
+    }).catch(function (err) {
+      if (adminGuard(err)) return;
+      if (err && err.status === 401) return;
+      box.replaceChildren(errorBox('举报队列加载失败：' + err.message, loadReports));
+      $('reportsCount').textContent = '';
+    });
+  }
+  function previewText(preview) {
+    if (preview == null) return '（无内容预览）';
+    if (typeof preview === 'string') return preview || '（无内容预览）';
+    return preview.content || preview.caption || preview.title || '（无内容预览）';
+  }
+  function renderReports() {
+    var box = $('reportsBox');
+    box.replaceChildren();
+    $('reportsCount').textContent = reports.length ? '待处理 ' + reports.length + ' 条' : '';
+    if (!reports.length) {
+      box.appendChild(emptyBox('🎉 没有待处理的举报，队列是空的。'));
+      return;
+    }
+    reports.forEach(function (r) {
+      var row = el('div', 'item');
+      var main = el('div', 'item-main');
+      var head = el('div', 'item-content');
+      head.appendChild(badge(TARGET_LABEL[r.target_type] || r.target_type || '内容', 'warn'));
+      head.appendChild(document.createTextNode(' ' + previewText(r.target_preview)));
+      main.appendChild(head);
+      if (r.reason) main.appendChild(el('div', 'report-reason', '举报理由：' + r.reason));
+      var reporter = r.reporter
+        ? '举报人：' + (r.reporter.nickname || '未命名') + (r.reporter.email ? '（' + r.reporter.email + '）' : '')
+        : '举报人：系统自动（敏感词疑似）';
+      main.appendChild(el('div', 'item-meta',
+        reporter + ' · ' + fmtDate(r.created_at) + ' · 目标编号 ' + (r.target_id || '—')));
+      row.appendChild(main);
+      var actions = el('div', 'item-actions');
+      var hideBtn = el('button', 'btn btn-danger btn-sm', '隐藏内容');
+      hideBtn.type = 'button';
+      hideBtn.addEventListener('click', function () { handleReport(r, 'hide', hideBtn); });
+      var dismissBtn = el('button', 'btn btn-secondary btn-sm', '驳回举报');
+      dismissBtn.type = 'button';
+      dismissBtn.addEventListener('click', function () { handleReport(r, 'dismiss', dismissBtn); });
+      actions.appendChild(hideBtn);
+      actions.appendChild(dismissBtn);
+      row.appendChild(actions);
+      box.appendChild(row);
+    });
+  }
+  function handleReport(report, action, btn) {
+    if (action === 'hide' && !window.confirm('隐藏这条被举报的内容？隐藏后可在内容管理里恢复。')) return;
+    setBusy(btn, true, '处理中…');
+    api('/api/admin/reports/' + encodeURIComponent(report.id) + '/handle', {
+      method: 'POST',
+      body: JSON.stringify({ action: action })
+    }).then(function () {
+      reports = reports.filter(function (r) { return String(r.id) !== String(report.id); });
+      renderReports();
+      toast(action === 'hide' ? '内容已隐藏，举报处理完毕。' : '举报已驳回。');
+      loadStats();
+      if (action === 'hide') {
+        Object.keys(contentState).forEach(function (k) { contentState[k].loaded = false; });
+        loadContent(activeTab, true);
+      }
+    }).catch(function (err) {
+      if (!adminGuard(err)) toast('处理失败：' + err.message, true);
+      setBusy(btn, false);
+    });
+  }
+
+  /* ============================================================
+     反馈留言
+     ============================================================ */
+  /* status 口径容错：replied / read / unread（及同义值）；有回复文本即视为已回复 */
+  function feedbackState(item) {
+    var s = String(item.status || '').toLowerCase();
+    if (item.reply || s === 'replied' || s === 'answered' || s === 'closed') return 'replied';
+    if (s === 'read' || item.read_at) return 'read';
+    return 'unread';
+  }
+  function feedbackAuthorText(item) {
+    var who = item.author || item.user || null;
+    var parts = [];
+    if (who) {
+      parts.push(authorText(who));
+      if (who.email) parts.push(who.email);
+    } else {
+      if (item.nickname) parts.push(item.nickname);
+      if (item.email) parts.push(item.email);
+      if (!parts.length && item.user_id != null) parts.push('用户 ' + item.user_id);
+    }
+    return parts.length ? parts.join(' · ') : '未知用户';
+  }
+  function loadFeedback() {
+    var box = $('feedbackBox');
+    if (!feedbackItems.length) box.replaceChildren(el('p', 'loading', '正在加载反馈…'));
+    api('/api/admin/feedback').then(function (data) {
+      feedbackItems = pickList(data, ['feedback', 'items']);
+      renderFeedback();
+    }).catch(function (err) {
+      if (adminGuard(err)) return;
+      if (err && err.status === 401) return;
+      box.replaceChildren(errorBox('反馈留言加载失败：' + err.message, loadFeedback));
+      $('feedbackCount').textContent = '';
+      $('feedbackNote').textContent = '';
+    });
+  }
+  function renderFeedback() {
+    var box = $('feedbackBox');
+    box.replaceChildren();
+    var unread = feedbackItems.filter(function (i) { return feedbackState(i) === 'unread'; }).length;
+    $('feedbackCount').textContent = feedbackItems.length
+      ? '共 ' + feedbackItems.length + ' 条' + (unread ? ' · 未读 ' + unread + ' 条' : ' · 全部已读')
+      : '';
+    var navCount = $('feedbackNavCount');
+    navCount.hidden = !unread;
+    navCount.textContent = unread ? String(unread) : '';
+
+    var query = $('feedbackSearch').value.trim().toLowerCase();
+    var filter = $('feedbackFilter').value;
+    var visible = feedbackItems.filter(function (item) {
+      if (filter !== 'all' && feedbackState(item) !== filter) return false;
+      if (query) {
+        var hay = [item.content, item.reply, feedbackAuthorText(item), item.id]
+          .filter(Boolean).join(' ').toLowerCase();
+        if (hay.indexOf(query) === -1) return false;
+      }
+      return true;
+    });
+    if (!visible.length) {
+      box.appendChild(emptyBox(feedbackItems.length
+        ? '没有符合筛选的反馈，试试改搜索词或状态筛选。'
+        : '还没有收到反馈留言。'));
+    } else {
+      visible.forEach(function (item) { box.appendChild(renderFeedbackItem(item)); });
+    }
+    $('feedbackNote').textContent = feedbackItems.length
+      ? '显示 ' + visible.length + ' / ' + feedbackItems.length + ' 条反馈。'
+      : '';
+  }
+  function renderFeedbackItem(item) {
+    var state = feedbackState(item);
+    var row = el('div', 'item');
+    var main = el('div', 'item-main');
+    var head = el('div', 'item-content');
+    head.appendChild(state === 'unread' ? badge('未读', 'live')
+      : state === 'replied' ? badge('已回复', 'ok') : badge('已读', 'off'));
+    head.appendChild(document.createTextNode(' ' + (item.content || '（无内容）')));
+    main.appendChild(head);
+    var meta = el('div', 'item-meta');
+    meta.appendChild(el('span', 'author', feedbackAuthorText(item)));
+    meta.appendChild(document.createTextNode(' · ' + fmtDate(item.created_at) + ' · 编号 ' + item.id));
+    main.appendChild(meta);
+
+    if (item.reply) {
+      var replyBox = el('div', 'feedback-reply');
+      replyBox.appendChild(el('div', 'fr-label',
+        '管理员回复' + (item.replied_at ? ' · ' + fmtDate(item.replied_at) : '')));
+      replyBox.appendChild(document.createTextNode(item.reply));
+      main.appendChild(replyBox);
+    }
+
+    var form = el('div', 'feedback-form');
+    form.hidden = true;
+    var textarea = document.createElement('textarea');
+    textarea.maxLength = 2000;
+    textarea.placeholder = item.reply ? '修改回复内容…（将覆盖上一条回复）' : '写给这位校友的回复，对方在主站「我的反馈」里能看到…';
+    textarea.setAttribute('aria-label', '回复反馈');
+    if (item.reply) textarea.value = item.reply;
+    form.appendChild(textarea);
+    var formActions = el('div', 'ff-actions');
+    var sendBtn = el('button', 'btn btn-primary btn-sm', item.reply ? '更新回复' : '发送回复');
+    sendBtn.type = 'button';
+    sendBtn.addEventListener('click', function () { replyFeedback(item, textarea, sendBtn); });
+    var cancelBtn = el('button', 'btn btn-ghost btn-sm', '取消');
+    cancelBtn.type = 'button';
+    cancelBtn.addEventListener('click', function () { form.hidden = true; });
+    formActions.appendChild(sendBtn);
+    formActions.appendChild(cancelBtn);
+    form.appendChild(formActions);
+    main.appendChild(form);
+    row.appendChild(main);
+
+    var actions = el('div', 'item-actions');
+    if (state === 'unread') {
+      var readBtn = el('button', 'btn btn-secondary btn-sm', '标记已读');
+      readBtn.type = 'button';
+      readBtn.addEventListener('click', function () { markFeedbackRead(item, readBtn); });
+      actions.appendChild(readBtn);
+    }
+    var replyBtn = el('button', 'btn btn-primary btn-sm', item.reply ? '修改回复' : '回复');
+    replyBtn.type = 'button';
+    replyBtn.addEventListener('click', function () {
+      form.hidden = !form.hidden;
+      if (!form.hidden) textarea.focus();
+    });
+    actions.appendChild(replyBtn);
+    row.appendChild(actions);
+    return row;
+  }
+  function markFeedbackRead(item, btn) {
+    setBusy(btn, true, '处理中…');
+    api('/api/admin/feedback/' + encodeURIComponent(item.id) + '/read', { method: 'POST' })
+      .then(function () {
+        item.status = 'read';
+        item.read_at = item.read_at || Date.now();
+        renderFeedback();
+        toast('已标记为已读。');
+      })
+      .catch(function (err) {
+        if (!adminGuard(err)) toast('标记失败：' + err.message, true);
+        setBusy(btn, false);
+      });
+  }
+  function replyFeedback(item, textarea, btn) {
+    var reply = textarea.value.trim();
+    if (!reply) { toast('回复内容不能为空。', true); textarea.focus(); return; }
+    setBusy(btn, true, '发送中…');
+    api('/api/admin/feedback/' + encodeURIComponent(item.id) + '/reply', {
+      method: 'POST',
+      body: JSON.stringify({ reply: reply })
+    }).then(function () {
+      item.reply = reply;
+      item.status = 'replied';
+      item.replied_at = Date.now();
+      renderFeedback();
+      toast('回复已发送，对方在主站能看到。');
+      loadFeedback(); /* 与服务器状态对齐（回复时间等以服务端为准） */
+    }).catch(function (err) {
+      if (!adminGuard(err)) toast('回复失败：' + err.message, true);
+      setBusy(btn, false);
+    });
+  }
+  $('feedbackSearch').addEventListener('input', renderFeedback);
+  $('feedbackFilter').addEventListener('change', renderFeedback);
+
+  /* ============================================================
+     内容管理
+     ============================================================ */
+  var CONTENT_KEYS = {
+    'notes': ['notes'],
+    'replies': ['replies'],
+    'photos': ['photos'],
+    'photo-comments': ['photo_comments', 'photoComments', 'comments']
+  };
+  function loadContent(tab, reset) {
+    var state = contentState[tab];
+    if (reset) { state.items = []; state.offset = 0; state.hasMore = false; state.loaded = false; }
+    var box = $('contentBox');
+    if (!state.items.length) box.replaceChildren(el('p', 'loading', '正在加载' + TAB_LABEL[tab] + '…'));
+    $('contentMoreBtn').hidden = true;
+    var path = '/api/admin/' + tab + '?limit=' + PAGE_SIZE + '&offset=' + state.offset + '&include_deleted=1';
+    api(path).then(function (data) {
+      var list = pickList(data, CONTENT_KEYS[tab]);
+      state.items = state.items.concat(list);
+      state.offset += list.length;
+      state.hasMore = list.length >= PAGE_SIZE;
+      state.loaded = true;
+      if (tab === activeTab) renderContent();
+    }).catch(function (err) {
+      if (adminGuard(err)) return;
+      if (err && err.status === 401) return;
+      if (tab === activeTab) {
+        box.replaceChildren(errorBox(TAB_LABEL[tab] + '加载失败：' + err.message, function () { loadContent(tab, true); }));
+        $('contentNote').textContent = '';
+      }
+    });
+  }
+  var NOTE_STYLE_LABEL = { plain: '普通', pin: '图钉', tape: '胶带', torn: '撕边', round: '圆角' };
+  function photoTakenText(item) {
+    var year = item.taken_year || item.year;
+    if (!year) return '';
+    var s = '拍摄 ' + year;
+    if (item.taken_month) {
+      s += '-' + (item.taken_month < 10 ? '0' : '') + item.taken_month;
+      if (item.taken_day) s += '-' + (item.taken_day < 10 ? '0' : '') + item.taken_day;
+    }
+    return s;
+  }
+  function contentSearchText(item) {
+    return [item.content, item.caption, item.id, item.place_id, item.style,
+      item.taken_year || item.year, photoTakenText(item),
+      item.author && item.author.nickname, item.author && labelOf(item.author)]
+      .filter(Boolean).join(' ').toLowerCase();
+  }
+  function renderContent() {
+    var tab = activeTab;
+    var state = contentState[tab];
+    var box = $('contentBox');
+    thumbUrls.forEach(function (u) { URL.revokeObjectURL(u); });
+    thumbUrls = [];
+    box.replaceChildren();
+
+    var query = $('contentSearch').value.trim().toLowerCase();
+    var filter = $('contentFilter').value;
+    var visible = state.items.filter(function (item) {
+      if (filter === 'active' && item.deleted_at) return false;
+      if (filter === 'deleted' && !item.deleted_at) return false;
+      if (query && contentSearchText(item).indexOf(query) === -1) return false;
+      return true;
+    });
+
+    if (!visible.length) {
+      box.appendChild(emptyBox(state.items.length
+        ? '已加载的' + TAB_LABEL[tab] + '里没有符合筛选的，试试改搜索词或加载更多。'
+        : '还没有' + TAB_LABEL[tab] + '。'));
+    } else {
+      visible.forEach(function (item) { box.appendChild(renderContentItem(tab, item)); });
+    }
+    $('contentMoreBtn').hidden = !state.hasMore;
+    $('contentNote').textContent = '已加载 ' + state.items.length + ' 条' + TAB_LABEL[tab] +
+      (query || filter !== 'all' ? '，筛选后显示 ' + visible.length + ' 条' : '') +
+      (state.hasMore ? '；还有更多可加载。' : '；已全部加载。');
+  }
+  function renderContentItem(tab, item) {
+    var row = el('div', 'item' + (item.deleted_at ? ' is-deleted' : ''));
+    if (tab === 'photos') row.appendChild(renderThumb(item));
+    var main = el('div', 'item-main');
+    var text = tab === 'photos' ? (item.caption || '（无说明）') : (item.content || '（无内容）');
+    var contentLine = el('div', 'item-content');
+    contentLine.appendChild(document.createTextNode(text));
+    if (item.deleted_at) {
+      contentLine.appendChild(document.createTextNode(' '));
+      contentLine.appendChild(badge('已删除', 'deleted'));
+    }
+    if (tab === 'photos' && (item.on_tree === 1 || item.on_tree === true)) {
+      contentLine.appendChild(document.createTextNode(' '));
+      contentLine.appendChild(badge('挂照片树', 'ok'));
+    }
+    main.appendChild(contentLine);
+
+    var metaParts = [];
+    var meta = el('div', 'item-meta');
+    var authorSpan = el('span', 'author', authorText(item.author));
+    meta.appendChild(authorSpan);
+    metaParts.push(fmtDate(item.created_at));
+    if (item.deleted_at) metaParts.push('删除于 ' + fmtDate(item.deleted_at));
+    if (tab === 'notes') {
+      if (item.style && item.style !== 'plain') {
+        metaParts.push('样式 ' + (NOTE_STYLE_LABEL[item.style] || item.style));
+      }
+      if (item.color) metaParts.push('颜色 ' + item.color);
+      if (item.like_count != null) metaParts.push('♥ ' + fmtNum(item.like_count));
+      if (item.reply_count != null) metaParts.push('回复 ' + fmtNum(item.reply_count));
+      if (item.x != null && item.y != null) metaParts.push('坐标 ' + Math.round(num(item.x)) + '%, ' + Math.round(num(item.y)) + '%');
+    }
+    if (tab === 'replies') {
+      if (item.floor != null) metaParts.push(item.floor + ' 楼');
+      if (item.note_id) metaParts.push('所属便签 ' + item.note_id);
+    }
+    if (tab === 'photos') {
+      if (item.place_id) metaParts.push('地点 ' + item.place_id);
+      var taken = photoTakenText(item);
+      if (taken) metaParts.push(taken);
+      if (item.size_bytes != null) metaParts.push(fmtBytes(item.size_bytes));
+      if (item.comment_count != null) metaParts.push('评论 ' + fmtNum(item.comment_count));
+    }
+    if (tab === 'photo-comments' && item.photo_id) metaParts.push('所属照片 ' + item.photo_id);
+    metaParts.push('编号 ' + item.id);
+    meta.appendChild(document.createTextNode(' · ' + metaParts.join(' · ')));
+    main.appendChild(meta);
+    row.appendChild(main);
+
+    var actions = el('div', 'item-actions');
+    if (item.deleted_at) {
+      var restoreBtn = el('button', 'btn btn-ok btn-sm', '恢复');
+      restoreBtn.type = 'button';
+      restoreBtn.addEventListener('click', function () { moderateContent(tab, item, 'restore', restoreBtn); });
+      actions.appendChild(restoreBtn);
+    } else {
+      var deleteBtn = el('button', 'btn btn-danger btn-sm', '删除');
+      deleteBtn.type = 'button';
+      deleteBtn.addEventListener('click', function () { moderateContent(tab, item, 'delete', deleteBtn); });
+      actions.appendChild(deleteBtn);
+    }
+    row.appendChild(actions);
+    return row;
+  }
+  function renderThumb(item) {
+    var thumb = el('div', 'thumb', '图片');
+    var started = false;
+    function start() {
+      if (started) return;
+      started = true;
+      thumb.textContent = '加载图片…';
+      fetchThumb(item, thumb);
+    }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); start(); }
+      }, { rootMargin: '240px' });
+      io.observe(thumb);
+    } else start();
+    return thumb;
+  }
+  function fetchThumb(item, thumb) {
+    var token = getToken();
+    fetch(API_BASE + '/api/photos/' + encodeURIComponent(item.id), {
+      headers: token ? { authorization: 'Bearer ' + token } : {}
+    }).then(function (res) {
+      if (res.status === 401) { handleSessionExpired(); throw new Error('unauthorized'); }
+      if (!res.ok) throw new Error('unavailable');
+      return res.blob();
+    }).then(function (blob) {
+      var url = URL.createObjectURL(blob);
+      thumbUrls.push(url);
+      var img = document.createElement('img');
+      img.src = url;
+      img.alt = item.caption || '照片缩略图';
+      img.loading = 'lazy';
+      img.title = '点击查看大图';
+      img.addEventListener('click', function () { window.open(url, '_blank'); });
+      thumb.replaceChildren(img);
+    }).catch(function () {
+      thumb.textContent = item.deleted_at ? '已删除\n图片不可见' : '图片加载失败';
+    });
+    return thumb;
+  }
+  function moderateContent(tab, item, action, btn) {
+    if (action === 'delete' && !window.confirm('删除这条' + TAB_LABEL[tab] + '？这是软删除，之后可以恢复。')) return;
+    setBusy(btn, true, action === 'delete' ? '删除中…' : '恢复中…');
+    api('/api/admin/' + tab + '/' + encodeURIComponent(item.id) + '/' + action, { method: 'POST' })
+      .then(function () {
+        item.deleted_at = action === 'delete' ? Date.now() : null;
+        renderContent();
+        toast(action === 'delete' ? TAB_LABEL[tab] + '已删除，可随时恢复。' : TAB_LABEL[tab] + '已恢复。');
+        loadStats();
+      })
+      .catch(function (err) {
+        if (!adminGuard(err)) toast('操作失败：' + err.message, true);
+        setBusy(btn, false);
+      });
+  }
+  document.querySelectorAll('.tab').forEach(function (tabBtn) {
+    tabBtn.addEventListener('click', function () {
+      activeTab = tabBtn.dataset.tab;
+      document.querySelectorAll('.tab').forEach(function (b) {
+        b.setAttribute('aria-selected', b === tabBtn ? 'true' : 'false');
+      });
+      if (contentState[activeTab].loaded) renderContent();
+      else loadContent(activeTab, true);
+    });
+  });
+  $('contentSearch').addEventListener('input', renderContent);
+  $('contentFilter').addEventListener('change', renderContent);
+  $('contentMoreBtn').addEventListener('click', function () { loadContent(activeTab, false); });
+
+  /* ============================================================
+     用户管理
+     ============================================================ */
+  function loadUsers(reset) {
+    if (reset) { usersState = { items: [], offset: 0, hasMore: false, loaded: false }; }
+    var box = $('usersBox');
+    if (!usersState.items.length) box.replaceChildren(el('p', 'loading', '正在加载用户…'));
+    $('usersMoreBtn').hidden = true;
+    api('/api/admin/users?limit=' + PAGE_SIZE + '&offset=' + usersState.offset).then(function (data) {
+      var list = pickList(data, ['users']);
+      usersState.items = usersState.items.concat(list);
+      usersState.offset += list.length;
+      usersState.hasMore = list.length >= PAGE_SIZE;
+      usersState.loaded = true;
+      renderUsers();
+    }).catch(function (err) {
+      if (adminGuard(err)) return;
+      if (err && err.status === 401) return;
+      box.replaceChildren(errorBox('用户列表加载失败：' + err.message, function () { loadUsers(true); }));
+      $('usersNote').textContent = '';
+    });
+  }
+  function renderUsers() {
+    var box = $('usersBox');
+    box.replaceChildren();
+    var query = $('userSearch').value.trim().toLowerCase();
+    var visible = usersState.items.filter(function (u) {
+      if (!query) return true;
+      var hay = [u.email, u.nickname, labelOf(u), u.cohort ? u.cohort + '届 入学' : '',
+        u.member_no != null ? 'no.' + u.member_no : '']
+        .filter(Boolean).join(' ').toLowerCase();
+      return hay.indexOf(query) !== -1;
+    });
+    if (!visible.length) {
+      box.appendChild(emptyBox(usersState.items.length ? '已加载用户里没有符合搜索的。' : '还没有注册用户。'));
+    } else {
+      var scroll = el('div', 'table-scroll');
+      var table = el('table');
+      var thead = el('thead');
+      var headRow = el('tr');
+      ['用户', '邮箱', '注册时间', '内容', '状态', '操作'].forEach(function (h) {
+        headRow.appendChild(el('th', '', h));
+      });
+      thead.appendChild(headRow);
+      table.appendChild(thead);
+      var tbody = el('tbody');
+      visible.forEach(function (u) { tbody.appendChild(renderUserRow(u)); });
+      table.appendChild(tbody);
+      scroll.appendChild(table);
+      box.appendChild(scroll);
+    }
+    $('usersMoreBtn').hidden = !usersState.hasMore;
+    $('usersNote').textContent = '已加载 ' + usersState.items.length + ' 位用户' +
+      (query ? '，搜索后显示 ' + visible.length + ' 位' : '') +
+      (usersState.hasMore ? '；还有更多可加载。' : '；已全部加载。');
+  }
+  function renderUserRow(u) {
+    var disabled = u.disabled === 1 || u.disabled === true;
+    var verified = !(u.email_verified === 0 || u.email_verified === false);
+    var row = el('tr', disabled ? 'is-disabled' : '');
+
+    var userCell = el('td');
+    var nameLine = el('div', 'u-name');
+    nameLine.appendChild(document.createTextNode(u.nickname || '未命名'));
+    if (u.is_admin) {
+      nameLine.appendChild(document.createTextNode(' '));
+      nameLine.appendChild(badge('管理员', 'admin'));
+    }
+    userCell.appendChild(nameLine);
+    var sub = labelOf(u);
+    if (u.member_no != null) sub += (sub ? ' · ' : '') + 'No.' + u.member_no;
+    userCell.appendChild(el('div', 'u-sub', sub || '未填身份标签'));
+    row.appendChild(userCell);
+
+    var emailCell = el('td');
+    emailCell.appendChild(el('span', 'u-email', u.email || '—'));
+    row.appendChild(emailCell);
+
+    row.appendChild(el('td', '', fmtDate(u.created_at)));
+
+    var contentParts = [];
+    if (u.notes_count != null) contentParts.push('便签 ' + fmtNum(u.notes_count));
+    if (u.photos_count != null) contentParts.push('照片 ' + fmtNum(u.photos_count));
+    if (u.replies_count != null) contentParts.push('回复 ' + fmtNum(u.replies_count));
+    if (u.comments_count != null) contentParts.push('评论 ' + fmtNum(u.comments_count));
+    row.appendChild(el('td', '', contentParts.length ? contentParts.join(' · ') : '—'));
+
+    var statusCell = el('td');
+    if (disabled) statusCell.appendChild(badge('已禁用', 'deleted'));
+    else statusCell.appendChild(badge('正常', 'ok'));
+    if (!verified) {
+      statusCell.appendChild(document.createTextNode(' '));
+      statusCell.appendChild(badge('邮箱未验证', 'warn'));
+    }
+    row.appendChild(statusCell);
+
+    var actionCell = el('td');
+    var isSelf = currentUser && String(u.id) === String(currentUser.id);
+    if (isSelf) {
+      actionCell.appendChild(el('span', 'u-sub', '当前账号'));
+    } else if (disabled) {
+      var enableBtn = el('button', 'btn btn-ok btn-sm', '解禁');
+      enableBtn.type = 'button';
+      enableBtn.addEventListener('click', function () { toggleUser(u, 'enable', enableBtn); });
+      actionCell.appendChild(enableBtn);
+    } else {
+      var disableBtn = el('button', 'btn btn-danger btn-sm', '禁用');
+      disableBtn.type = 'button';
+      disableBtn.addEventListener('click', function () { toggleUser(u, 'disable', disableBtn); });
+      actionCell.appendChild(disableBtn);
+    }
+    row.appendChild(actionCell);
+    return row;
+  }
+  function toggleUser(user, action, btn) {
+    var who = (user.nickname || '该用户') + (user.email ? '（' + user.email + '）' : '');
+    var warn = action === 'disable'
+      ? '禁用 ' + who + '？禁用后对方不能登录，已有内容会保留。'
+      : '解除 ' + who + ' 的禁用？对方将可以重新登录。';
+    if (action === 'disable' && user.is_admin) warn += '\n注意：这是一个管理员账号。';
+    if (!window.confirm(warn)) return;
+    setBusy(btn, true, action === 'disable' ? '禁用中…' : '解禁中…');
+    api('/api/admin/users/' + encodeURIComponent(user.id) + '/' + action, { method: 'POST' })
+      .then(function () {
+        user.disabled = action === 'disable' ? 1 : 0;
+        renderUsers();
+        toast(action === 'disable' ? '用户已禁用。' : '用户已解禁。');
+      })
+      .catch(function (err) {
+        if (!adminGuard(err)) toast('操作失败：' + err.message, true);
+        setBusy(btn, false);
+      });
+  }
+  $('userSearch').addEventListener('input', renderUsers);
+  $('usersMoreBtn').addEventListener('click', function () { loadUsers(false); });
+
+  boot();
+})();
+</script>
+</body>
+</html>
